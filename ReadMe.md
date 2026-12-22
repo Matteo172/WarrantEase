@@ -1,1 +1,1 @@
-## WarrantEase (Day 1)
+## WarrantEase
