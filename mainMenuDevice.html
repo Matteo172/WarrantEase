@@ -6,7 +6,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
-        <title>WarrantEase</title>
+        <title>WarrantEase | Devices</title>
         
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,54 +101,125 @@
         
 
 
-        <main>
+        <main id="devices-page">
 
-            <div id="summary">
+            <div id="devices-header">
 
-                <div id="active-devices">
-
-                
+                <div>
+                    <h1>Devices</h1>
+                    <p id="device-count"></p>
                 </div>
 
-                <div id="in-repair">
+                <div id="devices-actions">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="">All</option>
+                        <option>Laptop</option>
+                        <option>Cellphone</option>
+                        <option>Tablet</option>
+                        <option>Computer parts</option>
+                        <option>Audio</option>
+                        <option>Wearable</option>
+                        <option>Gaming</option>
+                        <option>Other</option>
+                    </select>
 
-                    
-                </div>
-
-                <div id="out-of-date">
-
-                    
-                </div>
-
-            </div>
-
-
-            <div id="main-course">
-
-                <div id="favorite-device">
-
-                    
-                </div>
-
-                <div id="analytics-main">
-
-                    
+                    <button id="add-device" type="button">Add device</button>
                 </div>
 
             </div>
-            
 
-            <div id="notifications">
-
-                
-            </div>
-
-
+            <p id="save-message" role="status"></p>
+            <p id="empty-message" hidden></p>
+            <ul id="device-list"></ul>
 
         </main>
 
 
+        <dialog id="device-dialog" aria-labelledby="dialog-title">
+
+            <form id="device-form" novalidate>
+
+                <h2 id="dialog-title">Add device</h2>
+
+                <div class="field wide">
+                    <label for="device-name">Device name</label>
+                    <input type="text" id="device-name" name="name" maxlength="80" aria-describedby="name-error">
+                    <p class="field-error" id="name-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-category">Category</label>
+                    <select id="device-category" name="category" aria-describedby="category-error">
+                        <option value="">Choose one</option>
+                        <option>Laptop</option>
+                        <option>Cellphone</option>
+                        <option>Tablet</option>
+                        <option>Computer parts</option>
+                        <option>Audio</option>
+                        <option>Wearable</option>
+                        <option>Gaming</option>
+                        <option>Other</option>
+                    </select>
+                    <p class="field-error" id="category-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-model">Brand or model (optional)</label>
+                    <input type="text" id="device-model" name="model" maxlength="80">
+                </div>
+
+                <div class="field">
+                    <label for="device-store">Store</label>
+                    <input type="text" id="device-store" name="store" maxlength="80" aria-describedby="store-error">
+                    <p class="field-error" id="store-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-serial">Serial number (optional)</label>
+                    <input type="text" id="device-serial" name="serialNumber" maxlength="80" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label for="device-date">Purchase date</label>
+                    <input type="date" id="device-date" name="purchaseDate" aria-describedby="purchaseDate-error">
+                    <p class="field-error" id="purchaseDate-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-months">Warranty length in months</label>
+                    <input type="number" id="device-months" name="warrantyMonths" min="1" max="120" step="1" aria-describedby="warrantyMonths-error">
+                    <p class="field-error" id="warrantyMonths-error"></p>
+                </div>
+
+                <fieldset class="field wide" aria-describedby="services-error">
+                    <legend>What does the warranty cover?</legend>
+                    <div id="service-options">
+                        <label><input type="checkbox" name="services" value="repair"> Repair</label>
+                        <label><input type="checkbox" name="services" value="replacement"> Replacement</label>
+                        <label><input type="checkbox" name="services" value="cleaning"> Cleaning</label>
+                    </div>
+                    <p class="field-error" id="services-error"></p>
+                </fieldset>
+
+                <div class="field wide">
+                    <label for="device-notes">Notes (optional)</label>
+                    <textarea id="device-notes" name="notes" rows="2" maxlength="500"></textarea>
+                </div>
+
+                <div id="dialog-buttons" class="wide">
+                    <button id="cancel-device" type="button">Cancel</button>
+                    <button id="save-device" type="submit">Save device</button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+
         <script src="./javascript/MainMenu.js"></script>
+        <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/devices.js"></script>
 
 
     </body>

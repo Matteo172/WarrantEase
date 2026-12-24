@@ -544,135 +544,369 @@ body{
 }
 
 
+/* Devices page */
 
-#main{
+#devices-page{
+    position: relative;
+    left: 5.5vw;
+    width: 93%;
+    margin-top: 5vh;
+    padding-bottom: 4vh;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "Roboto Slab", serif;
+}
+
+#devices-header{
     display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#devices-header h1{
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+#device-count{
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: rgba(216, 216, 216, 0.8);
+}
+
+#devices-actions{
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+#save-message{
+    min-height: 20px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: rgb(160, 215, 180);
+}
+
+#empty-message{
+    margin: 0;
+    padding: 48px 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.233);
+    border-radius: 3vh;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+#device-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 2vh;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.device-card{
+    display: flex;
     flex-direction: column;
+    padding: 20px;
+    border: 0.5px solid rgba(255, 255, 255, 0.233);
+    border-radius: 3vh;
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
 }
 
-
-#summary{
+.device-heading{
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
-    position: relative;
-    height: 20vh;
-    width: 70vw;
-    z-index: 1;
-    left: 5.5vw;
-    top: 17vh;
-    padding: 1.5vw;
-    gap: 2vh;
-    padding-left: 0;
-    padding-right: 1vw;
+    gap: 8px;
+}
+
+.device-name{
+    flex: 1 1 140px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.badge{
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.badge.active{
+    background-color: rgba(110, 190, 140, 0.18);
+    color: rgb(160, 215, 180);
+}
+
+.badge.expiring{
+    background-color: rgba(230, 180, 90, 0.18);
+    color: rgb(240, 205, 140);
+}
+
+.badge.expired{
+    background-color: rgba(230, 110, 110, 0.18);
+    color: rgb(250, 175, 175);
+}
+
+.badge.repair{
+    background-color: rgba(139, 164, 184, 0.25);
+    color: rgb(195, 214, 230);
+}
+
+.device-details{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.device-details dt{
+    color: rgba(216, 216, 216, 0.75);
+}
+
+.device-details dd{
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.days-left{
+    margin: auto 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 148, 148, 0.3);
+    font-size: 14px;
 }
 
 
-#active-devices{
-    display: flex;
-    border: 1px solid white;
-    height: 25vh;
-    width: 28vw;
-    border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 0.5px solid rgba(255, 255, 255, 0.233);
+/* Buttons and form fields */
+
+#devices-page button,
+#device-dialog button{
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0.5px solid rgba(255, 255, 255, 0.192);
+    border-radius: 2vh;
+    background-color: rgba(43, 49, 77, 0.575);
     color: white;
-    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
-    padding: 1vh;
-    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease;
 }
 
+#devices-page button:hover,
+#device-dialog button:hover{
+    background-color: #d1d1d1;
+    color: black;
+}
 
-#in-repair{
-    display: flex;
-    border: 1px solid white;
-    height: 25vh;
-    width: 28vw;
-    border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 0.5px solid rgba(255, 255, 255, 0.233);
+#device-dialog #cancel-device:not(:hover){
+    background-color: transparent;
+}
+
+#device-dialog button:disabled{
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+#category-filter,
+#device-dialog input:not([type="checkbox"]),
+#device-dialog select,
+#device-dialog textarea{
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1vh;
+    background-color: rgb(48, 48, 48);
     color: white;
-    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
-    padding: 1vh;
-    box-sizing: border-box;
-
+    font-family: inherit;
+    font-size: 15px;
+    color-scheme: dark;
 }
 
-#out-of-date{
-    display: flex;
-    border: 1px solid white;
-    height: 25vh;
-    width: 28vw;
+#devices-page :focus-visible,
+#device-dialog :focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+
+/* Add device popup */
+
+#device-dialog{
+    box-sizing: border-box;
+    width: min(640px, 92vw);
+    max-height: 92vh;
+    color-scheme: dark;
+    scrollbar-width: thin;
+    padding: 24px;
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
     border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 0.5px solid rgba(255, 255, 255, 0.233);
-    color: white;
-    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
-    padding: 1vh;
-    box-sizing: border-box;
+    background-color: rgb(32, 32, 32);
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "Roboto Slab", serif;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.363);
 }
 
-
-#notifications{
-    height: 68.5vh;
-    width: 22vw;
-    position: relative;
-    left: 76.5vw;
-    bottom: 50vh;
-    border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 0.5px solid rgba(255, 255, 255, 0.233);
-    color: white;
-    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
-    padding: 1vh;
-    box-sizing: border-box;
+#device-dialog::backdrop{
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
+#device-form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+}
 
-#main-course{
+#dialog-title{
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.wide{
+    grid-column: 1 / -1;
+}
+
+.field{
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 14px;
+}
+
+.field textarea{
+    resize: vertical;
+}
+
+.field-error{
+    margin: 0;
+    font-size: 13px;
+    color: rgb(255, 170, 170);
+}
+
+.field-error:empty{
+    display: none;
+}
+
+#device-dialog input[aria-invalid="true"]:not([type="checkbox"]),
+#device-dialog select[aria-invalid="true"]{
+    border-color: rgb(255, 150, 150);
+}
+
+#service-options{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+#service-options label{
+    display: flex;
     align-items: center;
-    justify-content: flex-start;
-    position: relative;
-    height: 35vh;
-    width: 70vw;
-    z-index: 1;
-    left: 5.5vw;
-    top: 18vh;
-    padding: 1.5vw;
-    gap: 2vh;
-    padding-left: 0;
-    padding-right: 1vw;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
 }
 
-#favorite-device{
-    display: flex;
-    border: 1px solid white;
-    height: 40vh;
-    width: 50%;
-    border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 0.5px solid rgba(255, 255, 255, 0.233);
-    color: white;
-    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
-    padding: 1vh;
-    box-sizing: border-box;
+#service-options input{
+    width: 18px;
+    height: 18px;
+    accent-color: rgb(110, 138, 160);
 }
 
-#analytics-main{
+#dialog-buttons{
     display: flex;
-    border: 1px solid white;
-    height: 40vh;
-    width: 50%;
-    border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 0.5px solid rgba(255, 255, 255, 0.233);
-    color: white;
-    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
-    padding: 1vh;
-    box-sizing: border-box;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+@media (max-width: 560px){
+    #device-form{
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Devices page in light mode */
+
+.light-mode #devices-page,
+.light-mode #device-dialog{
+    color: rgb(38, 50, 60);
+}
+
+.light-mode #device-count,
+.light-mode .device-details dt{
+    color: rgb(80, 95, 107);
+}
+
+.light-mode .device-card,
+.light-mode #empty-message{
+    border-color: rgba(60, 78, 94, 0.2);
+    background-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 15px rgba(60, 78, 94, 0.08);
+}
+
+.light-mode #device-dialog{
+    color-scheme: light;
+    border-color: rgba(60, 78, 94, 0.18);
+    background-color: rgb(250, 251, 252);
+}
+
+.light-mode #category-filter,
+.light-mode #device-dialog input:not([type="checkbox"]),
+.light-mode #device-dialog select,
+.light-mode #device-dialog textarea{
+    border-color: rgba(60, 78, 94, 0.4);
+    background-color: white;
+    color: rgb(38, 50, 60);
+    color-scheme: light;
+}
+
+.light-mode #devices-page button:not(:hover),
+.light-mode #device-dialog button:not(:hover){
+    background-color: rgb(75, 95, 112);
+}
+
+.light-mode #device-dialog #cancel-device:not(:hover){
+    border-color: rgba(60, 78, 94, 0.4);
+    background-color: transparent;
+    color: rgb(38, 50, 60);
+}
+
+.light-mode #save-message,
+.light-mode .badge.active{
+    color: rgb(25, 95, 55);
+}
+
+.light-mode .badge.expiring{
+    color: rgb(115, 75, 0);
+}
+
+.light-mode .badge.expired,
+.light-mode .field-error{
+    color: rgb(160, 35, 35);
+}
+
+.light-mode .badge.repair{
+    color: rgb(50, 72, 92);
+}
+
+.light-mode #device-dialog input[aria-invalid="true"]:not([type="checkbox"]),
+.light-mode #device-dialog select[aria-invalid="true"]{
+    border-color: rgb(160, 35, 35);
 }
