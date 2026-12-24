@@ -671,3 +671,26 @@ body{
     padding: 1vh;
     box-sizing: border-box;
 }
+
+
+/* Welcome message under the date and time */
+
+#welcome{
+    position: absolute;
+    top: 12vh;
+    left: 5.5vw;
+    max-width: 90vw;
+    margin: 0;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "Roboto Slab", serif;
+    font-size: 4vh;
+    font-weight: 500;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.light-mode #welcome{
+    color: rgb(38, 50, 60);
+}
