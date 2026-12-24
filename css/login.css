@@ -388,3 +388,28 @@ main{
     animation: 450ms cubic-bezier(0.22, 1, 0.36, 1) both modernFadeIn;
     animation-delay: 150ms; /* Gives the image a head-start before form fades in */
 }
+
+
+/* Error and info messages. Absolute, so the layout does not move. */
+#login-container{
+    position: relative;
+}
+
+#form-message{
+    position: absolute;
+    top: 51.3vh;
+    left: 5vh;
+    width: 22vw;
+    margin: 0;
+    font-size: 2vh;
+    color: rgb(255, 170, 170);
+}
+
+[aria-invalid="true"]{
+    border-color: rgb(255, 150, 150) !important;
+}
+
+button:disabled{
+    opacity: 0.6;
+    pointer-events: none;
+}

@@ -2,9 +2,10 @@
    Dark mode is the original design. Light mode only changes colors. */
 
 
-/* Dark mode switch inside the settings popup */
+/* Buttons inside the settings popup */
 
-.dark-mode{
+.dark-mode,
+.log-out{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -21,11 +22,13 @@
     transition: background-color 0.1s ease;
 }
 
-.dark-mode:hover{
+.dark-mode:hover,
+.log-out:hover{
     background-color: rgba(104, 104, 104, 0.438);
 }
 
-.dark-mode:focus-visible{
+.dark-mode:focus-visible,
+.log-out:focus-visible{
     outline: 2px solid rgb(139, 164, 184);
     outline-offset: 2px;
 }
@@ -103,7 +106,8 @@
 
 .light-mode #sidebar-main span,
 .light-mode .clock-container,
-.light-mode .dark-mode{
+.light-mode .dark-mode,
+.light-mode .log-out{
     color: rgb(38, 50, 60);
 }
 
@@ -113,11 +117,13 @@
     box-shadow: 0 15px 30px rgba(60, 78, 94, 0.2);
 }
 
-.light-mode .dark-mode:hover{
+.light-mode .dark-mode:hover,
+.light-mode .log-out:hover{
     background-color: rgba(90, 112, 131, 0.16);
 }
 
-.light-mode .dark-mode:focus-visible{
+.light-mode .dark-mode:focus-visible,
+.light-mode .log-out:focus-visible{
     outline-color: rgb(90, 112, 131);
 }
 
@@ -152,6 +158,7 @@
 
 @media (prefers-reduced-motion: reduce){
     .dark-mode,
+    .log-out,
     .switch,
     .switch::after{
         transition: none;
