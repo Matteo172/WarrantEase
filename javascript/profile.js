@@ -29,7 +29,7 @@ function showProfile() {
 function showPhoto(user) {
     const hasPhoto = Boolean(user.photo);
 
-    document.querySelector('#owner-initials').textContent = (user.firstName[0] + user.lastName[0]).toUpperCase();
+    document.querySelector('#owner-initials').textContent = getInitials(user);
     ownerImage.hidden = !hasPhoto;
     removePhotoButton.hidden = !hasPhoto;
     choosePhotoButton.textContent = hasPhoto ? 'Change photo' : 'Add photo';
