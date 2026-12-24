@@ -4,6 +4,7 @@ const detailsDialog = document.querySelector('#details-dialog');
 const detailsList = document.querySelector('#details-list');
 const detailsReceipt = document.querySelector('#details-receipt');
 const repairSwitch = document.querySelector('#repair-switch');
+const favoriteSwitch = document.querySelector('#favorite-switch');
 const detailsError = document.querySelector('#details-error');
 const deleteDialog = document.querySelector('#delete-dialog');
 const deleteError = document.querySelector('#delete-error');
@@ -24,6 +25,7 @@ function fillDetails() {
         ['Notes', device.notes]
     ]));
     repairSwitch.setAttribute('aria-checked', device.inRepair);
+    favoriteSwitch.setAttribute('aria-checked', Boolean(device.favorite));
 }
 
 async function openDetails(device) {
@@ -55,16 +57,25 @@ async function openDetails(device) {
     }
 }
 
-repairSwitch.addEventListener('click', async () => {
+// Saves a switch change, then updates the popup and the list behind it
+async function saveSwitch(save) {
     detailsError.textContent = '';
 
     try {
-        openedDevice = await updateDevice(openedDevice.id, { inRepair: !openedDevice.inRepair });
+        openedDevice = await save(openedDevice);
         fillDetails();
         await showDevices();
     } catch (error) {
         detailsError.textContent = 'The change could not be saved.';
     }
+}
+
+repairSwitch.addEventListener('click', () => {
+    saveSwitch((device) => updateDevice(device.id, { inRepair: !device.inRepair }));
+});
+
+favoriteSwitch.addEventListener('click', () => {
+    saveSwitch((device) => setFavorite(device.id, !device.favorite));
 });
 
 document.querySelector('#close-details').addEventListener('click', () => {
@@ -104,3 +115,26 @@ document.querySelector('#confirm-delete').addEventListener('click', async () => 
         deleteError.textContent = 'The device could not be deleted.';
     }
 });
+
+
+/* Start the page */
+
+// Home can open this page with ?search=words or ?device=id
+async function startPage() {
+    const address = new URLSearchParams(window.location.search);
+    searchInput.value = address.get('search') || '';
+    await showDevices();
+
+    const device = (await getDevices()).find((device) => device.id === address.get('device'));
+
+    if (device) {
+        openDetails(device);
+    }
+
+    // Cleans the address, so refreshing does not open the popup again
+    window.history.replaceState(null, '', window.location.pathname);
+}
+
+if (getCurrentUser()) {
+    startPage();
+}

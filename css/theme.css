@@ -164,3 +164,49 @@
         transition: none;
     }
 }
+
+
+/* Status badges, used on Home and Devices */
+
+.badge{
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.badge.active{
+    background-color: rgba(110, 190, 140, 0.18);
+    color: rgb(160, 215, 180);
+}
+
+.badge.expiring{
+    background-color: rgba(230, 180, 90, 0.18);
+    color: rgb(240, 205, 140);
+}
+
+.badge.expired{
+    background-color: rgba(230, 110, 110, 0.18);
+    color: rgb(250, 175, 175);
+}
+
+.badge.repair{
+    background-color: rgba(139, 164, 184, 0.25);
+    color: rgb(195, 214, 230);
+}
+
+.light-mode .badge.active{
+    color: rgb(25, 95, 55);
+}
+
+.light-mode .badge.expiring{
+    color: rgb(115, 75, 0);
+}
+
+.light-mode .badge.expired{
+    color: rgb(160, 35, 35);
+}
+
+.light-mode .badge.repair{
+    color: rgb(50, 72, 92);
+}

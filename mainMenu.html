@@ -87,7 +87,7 @@
 
             <div id="search-bar">
                 <img class="search-icon" src="./photos/search_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Search">
-                <input type="search" id="search-type" name="search" placeholder="Search">
+                <input type="search" id="search-type" name="search" aria-label="Search devices" placeholder="Search">
 
 
             </div>
@@ -108,18 +108,18 @@
             <div id="summary">
 
                 <div id="active-devices">
-
-                
+                    <h2>Active</h2>
+                    <p class="count" id="active-count">0</p>
                 </div>
 
                 <div id="in-repair">
-
-                    
+                    <h2>In repair</h2>
+                    <p class="count" id="repair-count">0</p>
                 </div>
 
                 <div id="out-of-date">
-
-                    
+                    <h2>Out of date</h2>
+                    <p class="count" id="expired-count">0</p>
                 </div>
 
             </div>
@@ -128,21 +128,22 @@
             <div id="main-course">
 
                 <div id="favorite-device">
-
-                    
+                    <h2>Favorite device</h2>
+                    <div id="favorite-content"></div>
                 </div>
 
                 <div id="analytics-main">
-
-                    
+                    <h2>Analytics</h2>
+                    <p>Coming soon.</p>
                 </div>
 
             </div>
             
 
             <div id="notifications">
-
-                
+                <h2>Notifications</h2>
+                <p id="no-expiring">No warranties are ending in the next 30 days.</p>
+                <ul id="expiring-list"></ul>
             </div>
 
 
@@ -152,6 +153,9 @@
 
         <script src="./javascript/MainMenu.js"></script>
         <script src="./javascript/welcome.js"></script>
+        <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/deviceParts.js"></script>
+        <script src="./javascript/home.js"></script>
 
 
     </body>

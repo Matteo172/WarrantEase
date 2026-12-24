@@ -9,58 +9,10 @@ const deviceDialog = document.querySelector('#device-dialog');
 const deviceForm = document.querySelector('#device-form');
 const saveMessage = document.querySelector('#save-message');
 const saveButton = document.querySelector('#save-device');
-
-const STATUS_LABELS = {
-    active: 'Active',
-    expiring: 'Expiring soon',
-    expired: 'Out of date'
-};
-
-const SERVICE_LABELS = {
-    repair: 'Repair',
-    replacement: 'Replacement',
-    cleaning: 'Cleaning'
-};
+const searchInput = document.querySelector('#search-type');
 
 
 /* Device list */
-
-// Makes an element with a class and text. textContent keeps user text safe.
-function makeElement(tag, className, text) {
-    const element = document.createElement(tag);
-    element.className = className;
-    element.textContent = text;
-    return element;
-}
-
-function makeBadges(device) {
-    const warrantyStatus = getWarrantyStatus(device);
-    const badges = [makeElement('span', `badge ${warrantyStatus}`, STATUS_LABELS[warrantyStatus])];
-
-    if (device.inRepair) {
-        badges.push(makeElement('span', 'badge repair', 'In repair'));
-    }
-
-    return badges;
-}
-
-// Turns [label, value] pairs into list rows and skips empty values
-function makeRows(rows) {
-    return rows
-        .filter(([label, value]) => value)
-        .flatMap(([label, value]) => [makeElement('dt', '', label), makeElement('dd', '', value)]);
-}
-
-function getMainRows(device) {
-    return [
-        ['Category', device.category],
-        ['Brand or model', device.model],
-        ['Store', device.store],
-        ['Purchased', formatDate(parseDate(device.purchaseDate))],
-        ['Covered until', formatDate(getWarrantyEnd(device))],
-        ['Covers', device.services.map((service) => SERVICE_LABELS[service]).join(', ')]
-    ];
-}
 
 // The device name is a button that covers the whole card, so clicking anywhere opens it
 function makeCard(device) {
@@ -80,11 +32,20 @@ function makeCard(device) {
     return card;
 }
 
+// Looks for the search words in the name, brand or model, and store
+function matchesSearch(device) {
+    const text = `${device.name} ${device.model} ${device.store}`.toLowerCase();
+    const words = searchInput.value.toLowerCase().split(' ').filter(Boolean);
+    return words.every((word) => text.includes(word));
+}
+
+function matchesCategory(device) {
+    return !categoryFilter.value || device.category === categoryFilter.value;
+}
+
 async function showDevices() {
     const allDevices = await getDevices();
-    const category = categoryFilter.value;
-    const shown = allDevices.filter((device) => !category || device.category === category);
-
+    const shown = allDevices.filter((device) => matchesCategory(device) && matchesSearch(device));
     const hasDevices = allDevices.length > 0;
 
     // The plus button always stays at the end of the list
@@ -97,12 +58,18 @@ async function showDevices() {
     devicesActions.hidden = !hasDevices;
 
     emptyMessage.hidden = !hasDevices || shown.length > 0;
+    emptyMessage.textContent = searchInput.value.trim()
+        ? 'No devices match your search.'
+        : 'No devices in this category.';
 }
 
-categoryFilter.addEventListener('change', () => {
+function updateResults() {
     saveMessage.textContent = '';
     showDevices();
-});
+}
+
+categoryFilter.addEventListener('change', updateResults);
+searchInput.addEventListener('input', updateResults);
 
 
 /* Add and edit form */
@@ -271,9 +238,12 @@ deviceForm.addEventListener('submit', async (e) => {
             await addDevice(details, newReceipt);
         }
 
-        // Show all devices if the filter would hide this one
-        if (categoryFilter.value !== answers.category) {
+        // Clear the filter or search if it would hide this device
+        if (!matchesCategory(answers)) {
             categoryFilter.value = '';
+        }
+        if (!matchesSearch(answers)) {
+            searchInput.value = '';
         }
 
         await showDevices();
@@ -285,5 +255,3 @@ deviceForm.addEventListener('submit', async (e) => {
         saveButton.disabled = false;
     }
 });
-
-showDevices();

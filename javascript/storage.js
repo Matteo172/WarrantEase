@@ -162,6 +162,21 @@ async function updateDevice(id, changes, receipt) {
     return device;
 }
 
+// Each user has only one favorite, so turning one on turns the others off
+async function setFavorite(id, isFavorite) {
+    const devices = readAllDevices();
+    const favorite = findOwnDevice(devices, id);
+
+    devices
+        .filter((device) => device.ownerId === favorite.ownerId)
+        .forEach((device) => {
+            device.favorite = isFavorite && device.id === id;
+        });
+
+    saveAllDevices(devices);
+    return favorite;
+}
+
 async function deleteDevice(id) {
     findOwnDevice(readAllDevices(), id);
     await deleteReceipt(id);

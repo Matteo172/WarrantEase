@@ -87,7 +87,7 @@
 
             <div id="search-bar">
                 <img class="search-icon" src="./photos/search_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Search">
-                <input type="search" id="search-type" name="search" placeholder="Search">
+                <input type="search" id="search-type" name="search" aria-label="Search devices" placeholder="Search">
 
 
             </div>
@@ -248,6 +248,11 @@
 
             <dl id="details-list" class="device-details"></dl>
 
+            <button id="favorite-switch" class="switch-row" type="button" role="switch" aria-checked="false">
+                <span>Favorite, shown on Home</span>
+                <span class="switch"></span>
+            </button>
+
             <button id="repair-switch" class="switch-row" type="button" role="switch" aria-checked="false">
                 <span>In repair</span>
                 <span class="switch"></span>
@@ -283,6 +288,7 @@
 
         <script src="./javascript/MainMenu.js"></script>
         <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/deviceParts.js"></script>
         <script src="./javascript/receipt.js"></script>
         <script src="./javascript/devices.js"></script>
         <script src="./javascript/deviceDetails.js"></script>
