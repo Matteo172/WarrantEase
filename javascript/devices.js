@@ -57,7 +57,7 @@ async function showDevices() {
     deviceList.replaceChildren(...shown.map(makeCard), addTileItem);
     deviceCount.textContent = shown.length === 1 ? '1 device' : `${shown.length} devices`;
 
-    // With no devices, the plus button fills the whole box and the top buttons are hidden
+    // With no devices, the plus button fills the whole box and the filters are hidden
     deviceList.classList.toggle('no-devices', !hasDevices);
     addTileText.textContent = hasDevices ? 'Add device' : 'Add your first device';
     devicesActions.hidden = !hasDevices;
@@ -190,7 +190,6 @@ function openDeviceForm(device = null, receipt = null) {
     deviceDialog.showModal();
 }
 
-document.querySelector('#add-device').addEventListener('click', () => openDeviceForm());
 document.querySelector('#add-tile').addEventListener('click', () => openDeviceForm());
 
 receiptInput.addEventListener('change', async () => {
