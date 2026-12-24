@@ -673,41 +673,79 @@ body{
 }
 
 
-/* Welcome message under the date and time */
+/* Home page header */
 
-#welcome{
+#welcome,
+#welcome-summary{
     position: absolute;
-    top: 12vh;
     left: 5.5vw;
-    max-width: 90vw;
+    max-width: 75vw;
     margin: 0;
     overflow: hidden;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
     font-family: "Roboto Slab", serif;
-    font-size: 4vh;
-    font-weight: 500;
-    line-height: 1.4;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.light-mode #welcome{
-    color: rgb(38, 50, 60);
+#welcome{
+    top: 9.5vh;
+    font-size: 4.2vh;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+#welcome-summary{
+    top: 15.6vh;
+    color: rgba(216, 216, 216, 0.85);
+    font-size: max(2.1vh, 14px);
+    line-height: 1.5;
+}
+
+.home-button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 2vh;
+    background-color: rgb(75, 95, 112);
+    color: white;
+    font-family: "Roboto Slab", serif;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.home-button:hover{
+    background-color: rgb(95, 120, 141);
+}
+
+#home-add{
+    position: absolute;
+    top: 12vh;
+    right: 1.5vw;
+    z-index: 2;
 }
 
 
-/* Text inside the Home boxes */
+/* Shared by all the Home boxes */
 
-#summary > div,
+#summary > a,
 #main-course > div,
 main #notifications{
-    flex-direction: column;
-    padding: 2.5vh;
-    overflow: auto;
     font-family: "Roboto Slab", serif;
     font-size: max(2vh, 14px);
     line-height: 1.5;
     scrollbar-width: thin;
+}
+
+#main-course > div,
+main #notifications{
+    flex-direction: column;
+    padding: 2.6vh;
+    overflow: auto;
 }
 
 main h2{
@@ -716,60 +754,456 @@ main h2{
     font-weight: 500;
 }
 
-main p{
-    margin: 1vh 0 0;
-}
-
-main .count{
-    margin: auto 0 0;
-    font-size: 8vh;
-    line-height: 1;
-}
-
-.device-link,
-.home-link{
-    color: inherit;
-    text-underline-offset: 3px;
-    overflow-wrap: anywhere;
-}
-
-.device-link:hover,
-.home-link:hover{
-    text-decoration-thickness: 2px;
-}
-
-.device-link:focus-visible,
-.home-link:focus-visible{
-    outline: 2px solid rgb(139, 164, 184);
-    outline-offset: 3px;
-}
-
-.home-link{
-    display: inline-block;
-    margin-top: 1.5vh;
-}
-
-main .favorite-name{
-    margin-top: 2vh;
-    font-size: 3.2vh;
-}
-
-.favorite-badges{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 1.5vh 0 2vh;
-}
-
-#expiring-list{
-    margin: 1vh 0 0;
+main ul{
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-#expiring-list li{
+main a:focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 3px;
+}
+
+
+/* Active, In repair and Out of date */
+
+#summary > a{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    column-gap: 1.6vh;
+    padding: 2.4vh 2.6vh;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#summary > a:hover{
+    border-color: rgb(139, 164, 184);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tile-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.4vh;
+    height: 5.4vh;
+    border-radius: 50%;
+}
+
+.tile-icon svg{
+    width: 55%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tile-icon.active{
+    background-color: rgba(110, 190, 140, 0.18);
+    color: rgb(160, 215, 180);
+}
+
+.tile-icon.repair{
+    background-color: rgba(139, 164, 184, 0.25);
+    color: rgb(195, 214, 230);
+}
+
+.tile-icon.expired{
+    background-color: rgba(230, 110, 110, 0.18);
+    color: rgb(250, 175, 175);
+}
+
+.tile-label{
+    font-size: max(2.3vh, 15px);
+    font-weight: 500;
+}
+
+main .count{
+    align-self: end;
+    min-width: 5.4vh;
+    font-size: 7.5vh;
+    line-height: 1;
+    text-align: center;
+}
+
+.tile-note{
+    align-self: end;
+    min-width: 0;
+    padding-bottom: 0.6vh;
+    overflow: hidden;
+    color: rgba(216, 216, 216, 0.85);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Favorite device */
+
+#favorite-content{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2vh;
+}
+
+#favorite-content p{
+    max-width: 34ch;
+    margin: 0;
+}
+
+/* The warranty card: a slate card with a tear-off stub on the right.
+   The mask cuts a half circle at the top and bottom of the tear line. */
+#main-course > #favorite-device.warranty-card{
+    --tear: 68%;
+    --notch: 1.7vh;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    background-color: rgb(62, 82, 99);
+    color: white;
+    box-shadow: none;
+    -webkit-mask:
+        radial-gradient(circle var(--notch) at var(--tear) 0, transparent 97%, black) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+    mask:
+        radial-gradient(circle var(--notch) at var(--tear) 0, transparent 97%, black) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+}
+
+.warranty-card h2{
+    position: absolute;
+    top: 2.6vh;
+    left: 2.6vh;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Large faint logo printed on the card */
+.warranty-card::before{
+    content: "";
+    position: absolute;
+    top: -6vh;
+    left: 30%;
+    width: 46vh;
+    height: 46vh;
+    background: url(../photos/logo.png) center / contain no-repeat;
+    filter: brightness(0) invert(1);
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+.warranty-card #favorite-content{
+    position: relative;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+}
+
+.card-main{
     display: flex;
     flex-direction: column;
-    padding: 1.5vh 0;
-    border-bottom: 1px solid rgba(148, 148, 148, 0.3);
+    box-sizing: border-box;
+    width: var(--tear);
+    padding: 7.4vh 2.6vh 2.6vh;
+}
+
+#favorite-content .card-name{
+    max-width: none;
+    overflow: hidden;
+    font-size: 3.8vh;
+    font-weight: 500;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-link{
+    color: inherit;
+    text-decoration: none;
+}
+
+main .card-link:focus-visible{
+    outline-color: white;
+    outline-offset: -2px;
+}
+
+.card-link:hover{
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+#favorite-content .card-model{
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.85);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-badges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.4vh;
+}
+
+main #favorite-content .badge{
+    background-color: rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+.coverage-bar{
+    height: 10px;
+    margin-top: auto;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.coverage-fill{
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background-color: white;
+    transform-origin: left;
+}
+
+.card-dates{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+    margin-top: 1vh;
+    font-size: max(1.8vh, 13px);
+}
+
+.card-stub{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 2.6vh 0;
+    padding: 0 1.6vh;
+    border-left: 2px dashed rgba(255, 255, 255, 0.4);
+    text-align: center;
+}
+
+.stub-number{
+    font-size: 7.5vh;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.stub-services{
+    margin-top: 1.6vh;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: max(1.8vh, 13px);
+}
+
+
+/* Coverage timeline */
+
+#timeline{
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.4vh;
+}
+
+.timeline-row{
+    display: grid;
+    grid-template-columns: 28% 1fr 110px;
+    align-items: center;
+    gap: 12px;
+    min-height: 4.6vh;
+    border-radius: 1vh;
+    color: inherit;
+    text-decoration: none;
+}
+
+.timeline-row:hover{
+    background-color: rgba(139, 164, 184, 0.16);
+}
+
+.timeline-name{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.timeline-track{
+    height: 10px;
+    border-radius: 0 5px 5px 0;
+    background-color: rgba(148, 148, 148, 0.16);
+}
+
+.timeline-bar{
+    display: block;
+    min-width: 4px;
+    height: 100%;
+    border-radius: 0 5px 5px 0;
+    background-color: rgb(139, 164, 184);
+    transform-origin: left;
+}
+
+.timeline-bar.expiring{
+    background-color: rgb(230, 180, 90);
+}
+
+.timeline-days{
+    font-size: max(1.8vh, 13px);
+    text-align: right;
+}
+
+#timeline-axis{
+    display: flex;
+    justify-content: space-between;
+    margin: 0.6vh 122px 0 calc(28% + 12px);
+    color: rgba(216, 216, 216, 0.8);
+    font-size: max(1.7vh, 12px);
+}
+
+#timeline-axis[hidden]{
+    display: none;
+}
+
+#timeline-axis[hidden] + #timeline-note{
+    margin-top: 0;
+}
+
+#timeline-note{
+    margin: auto 0 0;
+    color: rgba(216, 216, 216, 0.85);
+}
+
+/* The bars grow once when the page opens */
+@media (prefers-reduced-motion: no-preference){
+    .timeline-bar,
+    .coverage-fill{
+        animation: grow-bar 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@keyframes grow-bar{
+    from{
+        transform: scaleX(0);
+    }
+}
+
+
+/* Notifications */
+
+#no-expiring{
+    margin: 1.4vh 0 0;
+}
+
+#expiring-list{
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vh;
+    margin-top: 1.6vh;
+}
+
+#no-expiring:not([hidden]) + #expiring-list{
+    display: none;
+}
+
+.expiring-row{
+    display: flex;
+    align-items: center;
+    gap: 1.8vh;
+    padding: 1.2vh;
+    border-radius: 2vh;
+    background-color: rgba(230, 180, 90, 0.1);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.expiring-row:hover{
+    background-color: rgba(230, 180, 90, 0.2);
+}
+
+.countdown{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 7.4vh;
+    height: 7.4vh;
+    border-radius: 1.4vh;
+    background-color: rgba(230, 180, 90, 0.2);
+    color: rgb(240, 205, 140);
+    font-size: max(1.6vh, 12px);
+    line-height: 1.2;
+}
+
+.countdown strong{
+    font-size: 3.2vh;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.expiring-text{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: max(1.9vh, 13px);
+}
+
+.expiring-name{
+    font-size: max(2.1vh, 15px);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* Home page in light mode */
+
+.light-mode #welcome{
+    color: rgb(38, 50, 60);
+}
+
+.light-mode #welcome-summary,
+.light-mode .tile-note,
+.light-mode #timeline-axis,
+.light-mode #timeline-note{
+    color: rgb(80, 95, 107);
+}
+
+.light-mode #summary > a:hover{
+    border-color: rgb(75, 95, 112);
+    background-color: white;
+}
+
+.light-mode .tile-icon.active{
+    color: rgb(25, 95, 55);
+}
+
+.light-mode .tile-icon.repair{
+    color: rgb(50, 72, 92);
+}
+
+.light-mode .tile-icon.expired{
+    color: rgb(160, 35, 35);
+}
+
+.light-mode .timeline-bar{
+    background-color: rgb(75, 95, 112);
+}
+
+.light-mode .timeline-bar.expiring{
+    background-color: rgb(184, 122, 20);
+}
+
+.light-mode .countdown{
+    color: rgb(115, 75, 0);
 }

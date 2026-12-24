@@ -691,6 +691,7 @@ body{
 }
 
 #category-filter,
+#status-filter,
 .popup input:not([type="checkbox"]),
 .popup select,
 .popup textarea{
@@ -840,6 +841,7 @@ body{
 }
 
 .light-mode #category-filter,
+.light-mode #status-filter,
 .light-mode .popup input:not([type="checkbox"]),
 .light-mode .popup select,
 .light-mode .popup textarea{

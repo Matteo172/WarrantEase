@@ -119,16 +119,23 @@ document.querySelector('#confirm-delete').addEventListener('click', async () => 
 
 /* Start the page */
 
-// Home can open this page with ?search=words or ?device=id
+// Home can open this page with ?search=words, ?status=active, ?device=id or ?add=1
 async function startPage() {
     const address = new URLSearchParams(window.location.search);
     searchInput.value = address.get('search') || '';
+
+    if (['active', 'repair', 'expired'].includes(address.get('status'))) {
+        statusFilter.value = address.get('status');
+    }
+
     await showDevices();
 
     const device = (await getDevices()).find((device) => device.id === address.get('device'));
 
     if (device) {
         openDetails(device);
+    } else if (address.has('add')) {
+        openDeviceForm();
     }
 
     // Cleans the address, so refreshing does not open the popup again
