@@ -98,3 +98,30 @@ function getCurrentUser() {
     const { salt, passwordHash, ...user } = account;
     return user;
 }
+
+
+/* Devices */
+
+const DEVICES_KEY = 'warrantease-devices';
+
+function readAllDevices() {
+    return JSON.parse(localStorage.getItem(DEVICES_KEY)) || [];
+}
+
+// Returns only the logged in user's devices, newest first
+async function getDevices() {
+    const user = getCurrentUser();
+    return readAllDevices().filter((device) => device.ownerId === user.id).reverse();
+}
+
+async function addDevice(details) {
+    const device = {
+        ...details,
+        id: crypto.randomUUID(),
+        ownerId: getCurrentUser().id,
+        inRepair: false
+    };
+
+    localStorage.setItem(DEVICES_KEY, JSON.stringify([...readAllDevices(), device]));
+    return device;
+}
