@@ -93,3 +93,27 @@ function makeDeviceLink(device, className, text) {
     link.href = `${DEVICES_PAGE}?device=${encodeURIComponent(device.id)}`;
     return link;
 }
+
+// One warranty that ends soon or has ended, used on Home and Notifications
+function makeNotificationRow(device) {
+    const item = document.createElement('li');
+    const link = makeDeviceLink(device, 'expiring-row', '');
+    const daysLeft = getDaysLeft(device);
+    const days = Math.abs(daysLeft);
+    const hasEnded = daysLeft < 0;
+    const countdown = makeElement('span', 'countdown', '');
+    const text = makeElement('span', 'expiring-text', '');
+
+    countdown.append(
+        makeElement('strong', '', days),
+        makeElement('span', '', days === 1 ? 'day' : 'days')
+    );
+    text.append(
+        makeElement('span', 'expiring-name', device.name),
+        makeElement('span', '', `${hasEnded ? 'Ended' : 'Ends'} ${formatDate(getWarrantyEnd(device))}`)
+    );
+    link.classList.toggle('ended', hasEnded);
+    link.append(countdown, text);
+    item.append(link);
+    return item;
+}

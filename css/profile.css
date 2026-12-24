@@ -384,3 +384,8 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Phones and tablets have no sidebar, so phone.css shows this button there */
+#profile-page #open-settings{
+    display: none;
+}

@@ -40,8 +40,8 @@
                 <img id="gadget" src="./photos/laptop_mac_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Devices" onclick="window.location.href='mainMenuDevice.html'">
                 <span class="gadget-word">Devices</span>
 
-                <img id="notification" src="./photos/notifications_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
-                <span class="notification-word">Notification</span>
+                <img id="notification" src="./photos/notifications_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Notifications" onclick="window.location.href='notifications.html'">
+                <span class="notification-word">Notifications</span>
 
                 <img id="analytics" src="./photos/analytics_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
                 <span class="analytics-word">Analytics</span>
@@ -57,11 +57,14 @@
             <div id="sidebar-bottom">
                 <img id="help" src="./photos/help_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Help">
                 <img id="settings" src="./photos/settings.png" alt="Settings">
-                <span id="settings-word" class="bar-word">Settings</span>
                 <img id="account" aria-current="page" src="./photos/account_circle_50dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png" alt="Account">
-                <a id="account-word" class="bar-word" href="profile.html" aria-current="page">Profile</a>
-
             </div>
+
+            <!-- Bottom bar on phones and tablets, see phone.css -->
+            <a class="bar-word" href="mainMenu.html">Home</a>
+            <a class="bar-word" href="mainMenuDevice.html">Devices</a>
+            <a class="bar-word" href="notifications.html">Notifications<span id="notification-count" hidden></span></a>
+            <a class="bar-word" href="profile.html" aria-current="page">Profile</a>
 
 
         </nav>
@@ -109,6 +112,9 @@
 
             <div id="profile-heading">
                 <h1>Profile</h1>
+                <button id="open-settings" type="button" aria-label="Settings">
+                    <img src="./photos/settings.png" alt="">
+                </button>
                 <p id="profile-message" role="status"></p>
                 <p id="photo-error" class="field-error" role="alert"></p>
             </div>
@@ -169,7 +175,7 @@
                     <button id="change-password" type="button" aria-label="Change password">Change</button>
                 </div>
 
-                <div class="detail-row">
+                <div class="detail-row" id="log-out-row">
                     <div class="detail-text">
                         <p>Log out of WarrantEase on this browser</p>
                     </div>
@@ -254,6 +260,7 @@
         <script src="./javascript/accountIcon.js"></script>
         <script src="./javascript/warranty.js"></script>
         <script src="./javascript/deviceParts.js"></script>
+        <script src="./javascript/notificationCount.js"></script>
         <script src="./javascript/photos.js"></script>
         <script src="./javascript/searchBar.js"></script>
         <script src="./javascript/profile.js"></script>

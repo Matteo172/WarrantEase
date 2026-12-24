@@ -237,3 +237,12 @@ if (getCurrentUser()) {
     showProfile();
     showShelf();
 }
+
+
+/* Settings button, only on phones and tablets */
+
+document.querySelector('#open-settings').addEventListener('click', (e) => {
+    e.stopPropagation(); // or the click would close the popup right away
+    settingsExpanded.classList.remove('popOut');
+    settingsExpanded.classList.toggle('popIn');
+});

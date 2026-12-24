@@ -1,7 +1,7 @@
-/* Phone and tablet layout for the pages with the sidebar (Home, Devices, Profile).
+/* Phone and tablet layout for the pages with the sidebar (Home, Devices, Notifications, Profile).
    Load this file last. Wider screens are not affected. */
 
-/* The words under the settings and account icons are only for the bottom bar */
+/* The links of the bottom bar */
 .bar-word{
     display: none;
 }
@@ -48,118 +48,212 @@
         display: contents;
     }
 
-    /* Notification, Analytics, History and Help come back here once they have pages */
+    /* The sidebar's own words, and the icons that have no page yet.
+       Settings opens from the Profile page. */
     #logo-container,
     #shrink,
     #line,
-    #side #help,
-    #side #notification,
+    #sidebar-main span,
     #side #analytics,
     #side #history,
-    .notification-word,
-    .analytics-word,
-    .history-word{
+    #side #help,
+    #side #settings{
         display: none;
     }
 
+    /* Each icon sits at the top of its column. The link covers the whole column. */
     #side #home,
     #side #gadget,
-    #side #settings,
+    #side #notification,
     #side #account{
         grid-row: 1;
+        align-self: start;
+        justify-self: center;
         box-sizing: border-box;
-        width: 100%;
-        height: 59px;
-        padding: 7px 0 27px;
-        border-radius: 14px;
-        transform: none;
-        cursor: pointer;
+        width: 60px;
+        height: 32px;
+        margin-top: 3px;
+        padding: 4px 0;
+        border-radius: 16px;
+        background-color: transparent;
+        object-fit: contain;
     }
 
-    #side #home,
-    .home-word{
+    #side #sidebar-main img[aria-current="page"],
+    #side #sidebar-bottom img[aria-current="page"]{
+        background-color: rgb(62, 82, 99);
+    }
+
+    /* The icons are inverted in light mode, so this shows as light blue-gray */
+    .light-mode #side #sidebar-main img[aria-current="page"],
+    .light-mode #side #sidebar-bottom img[aria-current="page"]:not(.has-photo){
+        background-color: rgb(46, 38, 31);
+    }
+
+    #side #home{
         grid-column: 1;
     }
 
-    #side #gadget,
-    .gadget-word{
+    #side #gadget{
         grid-column: 2;
     }
 
-    #side #settings,
-    #settings-word{
+    #side #notification{
         grid-column: 3;
     }
 
-    #side #account,
-    #account-word{
+    #side #account{
         grid-column: 4;
     }
 
     #side #account.has-photo{
-        justify-self: center;
-        width: 28px;
-        height: 28px;
-        margin-top: 5px;
+        width: 30px;
+        height: 30px;
+        margin-top: 4px;
         padding: 0;
-        border-radius: 50%;
+        object-fit: cover;
     }
 
-    /* The words let taps go through to the icon behind them */
-    .home-word,
-    .gadget-word,
     .bar-word{
-        position: static;
+        position: relative;
         z-index: 1;
-        display: block;
+        display: flex;
         grid-row: 1;
-        align-self: end;
-        padding-bottom: 6px;
-        opacity: 1;
-        color: rgba(216, 216, 216, 0.904);
+        align-items: flex-end;
+        justify-content: center;
+        box-sizing: border-box;
+        height: 59px;
+        padding-bottom: 5px;
+        border-radius: 14px;
+        color: rgba(216, 216, 216, 0.8);
         font-family: "Roboto Slab", serif;
         font-size: 12px;
         line-height: 16px;
-        text-align: center;
         text-decoration: none;
-        pointer-events: none;
+        -webkit-tap-highlight-color: transparent;
     }
 
-    /* This one is a link that covers the icon, so a small profile picture is still easy to tap */
-    #account-word{
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        align-self: stretch;
-        box-sizing: border-box;
-        height: 59px;
-        border-radius: 14px;
-        pointer-events: auto;
+    .bar-word:nth-of-type(1){
+        grid-column: 1;
     }
 
-    #account-word:focus-visible{
+    .bar-word:nth-of-type(2){
+        grid-column: 2;
+    }
+
+    .bar-word:nth-of-type(3){
+        grid-column: 3;
+    }
+
+    .bar-word:nth-of-type(4){
+        grid-column: 4;
+    }
+
+    .bar-word[aria-current="page"]{
+        color: white;
+        font-weight: 600;
+    }
+
+    .bar-word:focus-visible{
         outline: 2px solid rgb(139, 164, 184);
+        outline-offset: -2px;
     }
 
     .light-mode .bar-word{
+        color: rgb(80, 95, 107);
+    }
+
+    .light-mode .bar-word[aria-current="page"]{
         color: rgb(38, 50, 60);
     }
 
+    #notification-count{
+        position: absolute;
+        top: 1px;
+        left: calc(50% + 4px);
+        box-sizing: border-box;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 9px;
+        background-color: rgb(240, 205, 140);
+        color: rgb(50, 35, 0);
+        font-weight: 600;
+        line-height: 18px;
+        text-align: center;
+    }
 
-    /* Settings popup, just above the bar */
+    #notification-count[hidden]{
+        display: none;
+    }
+
+
+    /* Settings: a button at the top of Profile opens the popup under it */
+
+    #profile-page #open-settings{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        order: 1;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+    }
+
+    #open-settings img{
+        width: 26px;
+    }
+
+    .light-mode #open-settings img{
+        filter: invert(1);
+    }
+
+    #profile-heading{
+        align-items: center;
+    }
+
+    /* The messages go on their own line, under the title */
+    #profile-message,
+    #photo-error{
+        flex-basis: 100%;
+        order: 2;
+    }
+
+    #profile-message:empty{
+        display: none;
+    }
+
+    .detail-text p{
+        font-size: 15px;
+    }
+
+    /* Log out is already in the settings popup */
+    #log-out-row{
+        display: none;
+    }
+
+    .detail-row:has(+ #log-out-row){
+        margin-bottom: -12px;
+        border-bottom: none;
+    }
 
     #settings-container.popIn,
     #settings-container.popOut{
-        top: auto;
-        right: 12px;
-        bottom: 80px;
+        position: absolute;
+        top: 68px;
+        right: 16px;
+        bottom: auto;
         left: auto;
         box-sizing: border-box;
         width: 240px;
         height: auto;
         padding: 10px;
         border-radius: 20px;
-        transform-origin: bottom center;
+        transform-origin: top right;
     }
 
     .dark-mode,
@@ -170,167 +264,290 @@
     }
 
 
-    /* Top bar */
+    /* Top bar: only a search field on Devices, only the date on Home */
 
     #top{
+        display: none;
+    }
+
+    #top.phone-search,
+    #top.phone-date{
+        top: 0;
         left: 0;
-        gap: 14px;
-        justify-content: space-between;
+        display: block;
         box-sizing: border-box;
         width: auto;
         height: auto;
-        margin: 0 12px;
-        padding: 6px 6px 6px 18px;
-        border-radius: 28px;
+        margin: 16px 16px 0;
+        padding: 0;
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    /* Lines up with the Home page on tablets */
+    #top.phone-date{
+        width: 100%;
+        max-width: 720px;
+        margin: 16px auto 0;
+        padding: 0 16px;
+    }
+
+    .phone-search .clock-container,
+    .phone-date #time-display,
+    .phone-date #search-bar{
+        display: none;
     }
 
     .clock-container{
         right: 0;
-        flex-shrink: 0;
-        font-size: 12px;
-        line-height: 1.4;
+        font-size: 14px;
     }
 
     #search-bar{
         left: 0;
-        flex: 1;
-        gap: 0;
-        width: auto;
-        min-width: 0;
-        max-width: 320px;
-        height: 44px;
+        width: 100%;
+        height: 48px;
     }
 
     .search-icon{
         position: absolute;
-        left: 12px;
-        height: 20px;
+        left: 16px;
+        height: 22px;
     }
 
     /* 16px, because iPhones zoom in on fields with smaller text */
     #search-type{
-        min-width: 0;
-        padding: 8px 12px 8px 38px;
+        padding: 8px 16px 8px 46px;
         font-size: 16px;
     }
 
 
-    /* Home */
+    /* Home: the warranty card first, then the counts, then the timeline.
+       Notifications have their own page here. */
 
     body > main:not([id]){
         position: static;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: none;
-        gap: 14px;
-        width: auto;
-        margin: 0 12px;
-        padding: 22px 0 88px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 2px 16px 96px;
     }
 
-    #welcome-banner,
-    #summary,
-    #notifications,
-    #analytics-main{
-        grid-column: 1 / -1;
-        grid-row: auto;
-    }
-
-    #favorite-device{
-        grid-column: 1 / -1;
-        grid-row: auto;
+    main #notifications{
+        display: none;
     }
 
     #welcome{
-        padding-left: 4px;
-        font-size: 28px;
+        padding: 0;
+        white-space: normal;
+        font-size: 32px;
+        line-height: 1.25;
+    }
+
+    #favorite-device{
+        order: 1;
     }
 
     #summary{
+        order: 2;
+    }
+
+    #analytics-main{
+        order: 3;
+    }
+
+    /* One strip instead of three boxes */
+    #summary{
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    #active-devices,
-    #in-repair,
-    #out-of-date{
-        grid-column: auto;
-        grid-row: auto;
-    }
-
-    #summary > a{
-        grid-template-rows: auto auto;
-        gap: 10px 6px;
-        padding: 14px;
+        padding: 14px 0;
         border-radius: 20px;
+        background-color: rgba(255, 255, 255, 0.06);
     }
 
-    .tile-icon{
-        width: 38px;
-        height: 38px;
+    .light-mode #summary{
+        background-color: rgba(255, 255, 255, 0.75);
     }
 
-    main .count{
-        grid-column: 2;
-        grid-row: 1;
-        align-self: center;
-        min-width: 0;
-        font-size: 36px;
-        text-align: right;
+    #summary > a,
+    #summary > a.has-devices,
+    .light-mode #summary > a,
+    .light-mode #summary > a.has-devices{
+        display: flex;
+        grid-row: auto;
+        grid-column: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 4px;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
     }
 
-    .tile-label{
-        grid-column: 1 / -1;
-        grid-row: 2;
-        font-size: 15px;
+    #summary > a + a,
+    #summary > a + a.has-devices,
+    .light-mode #summary > a + a,
+    .light-mode #summary > a + a.has-devices{
+        border-left: 1px solid rgba(148, 148, 148, 0.3);
     }
 
+    .tile-icon,
     .tile-note{
         display: none;
     }
 
-    #main-course > div,
-    main #notifications{
-        padding: 20px;
-        overflow: visible;
-        border-radius: 22px;
-        font-size: 15px;
+    main .count{
+        order: -1;
+        align-self: auto;
+        min-width: 0;
+        font-size: 30px;
+        opacity: 0.6;
+    }
+
+    .has-devices .count{
+        opacity: 1;
+    }
+
+    #active-devices.has-devices .count{
+        color: rgb(160, 215, 180);
+    }
+
+    #in-repair.has-devices .count{
+        color: rgb(195, 214, 230);
+    }
+
+    #out-of-date.has-devices .count{
+        color: rgb(250, 175, 175);
+    }
+
+    .light-mode #active-devices.has-devices .count{
+        color: rgb(25, 95, 55);
+    }
+
+    .light-mode #in-repair.has-devices .count{
+        color: rgb(50, 72, 92);
+    }
+
+    .light-mode #out-of-date.has-devices .count{
+        color: rgb(160, 35, 35);
+    }
+
+    .tile-label{
+        font-size: 14px;
+        font-weight: 400;
     }
 
     main h2{
         font-size: 18px;
     }
 
-    #no-expiring{
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 0 14px;
-        margin-top: 12px;
-        padding: 0;
-        text-align: left;
+    #main-course > div{
+        padding: 20px;
+        overflow: visible;
+        border-radius: 22px;
+        font-size: 15px;
     }
 
-    #no-expiring svg{
-        width: 44px;
-        margin: 0;
-        stroke-width: 1.4;
+    /* No favorite yet: an empty warranty card */
+    #main-course > #favorite-device:not(.warranty-card){
+        padding: 32px 24px;
+        border: 2px dashed rgba(139, 164, 184, 0.5);
+        background: none;
+        box-shadow: none;
     }
 
-    #no-expiring h3{
-        flex: 1;
+    #favorite-device:not(.warranty-card) h2{
+        display: none;
+    }
+
+    #favorite-device:not(.warranty-card) #favorite-content{
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    #favorite-content > .device-drawing{
+        display: block;
+        width: 88px;
+        height: 88px;
+        color: rgb(139, 164, 184);
+        stroke-width: 0.8;
+    }
+
+    /* Nothing to count yet, so only the empty card shows */
+    .no-devices #summary,
+    #main-course > .nothing-covered{
+        display: none;
+    }
+
+    .no-devices > #main-course > #favorite-device:not(.warranty-card){
+        padding: 64px 24px;
+    }
+
+    .home-button{
+        min-height: 48px;
+        border-radius: 14px;
         font-size: 16px;
     }
 
-    #no-expiring p{
-        flex-basis: 100%;
-        max-width: none;
-        margin-top: 8px;
+    /* The timeline sits on the page without a box, and without the date lines */
+    #main-course > #analytics-main{
+        padding: 6px 4px;
+        border: none;
+        background: none;
+        box-shadow: none;
     }
 
-    #expiring-list{
-        gap: 10px;
-        margin-top: 14px;
+    #timeline-chart{
+        margin-top: 6px;
+    }
+
+    #timeline{
+        border: none;
+        background: none;
+    }
+
+    #timeline-axis{
+        display: none;
+    }
+
+    .timeline-row{
+        gap: 8px 10px;
+        padding: 10px 0;
+    }
+
+    .timeline-row .device-drawing{
+        width: 24px;
+        height: 24px;
+        margin-left: 0;
+    }
+
+    .timeline-name,
+    .timeline-days,
+    .light-mode .timeline-name,
+    .light-mode .timeline-days{
+        margin: 0;
+        background: none;
+        font-size: 15px;
+    }
+
+    .timeline-track{
+        height: 8px;
+        overflow: hidden;
+        border-radius: 4px;
+        background-color: rgba(139, 164, 184, 0.2);
+    }
+
+    .timeline-bar{
+        border-radius: 4px;
     }
 
     .expiring-row{
@@ -356,11 +573,6 @@
 
     .expiring-name{
         font-size: 16px;
-    }
-
-    #favorite-content{
-        gap: 14px;
-        margin-top: 12px;
     }
 
     #main-course > #favorite-device.warranty-card{
@@ -424,35 +636,22 @@
         overflow-wrap: anywhere;
     }
 
-    #timeline-chart{
-        margin-top: 14px;
-    }
-
-    .timeline-row{
-        gap: 6px 10px;
-        padding: 10px 0;
-    }
-
-    .timeline-row .device-drawing{
-        width: 22px;
-        height: 22px;
-    }
-
-    #timeline-axis{
-        height: 20px;
-        margin-top: 6px;
-        font-size: 12px;
-    }
-
-
-    /* Devices and Profile */
+    /* Devices, Notifications and Profile */
 
     #devices-page,
+    #notifications-page,
     #profile-page{
         left: 0;
         width: auto;
-        margin: 26px 12px 0;
-        padding-bottom: 88px;
+        margin: 18px 16px 0;
+        padding-bottom: 96px;
+    }
+
+    #notifications-page{
+        box-sizing: border-box;
+        width: calc(100% - 32px);
+        max-width: 720px;
+        margin: 18px auto 0;
     }
 
     .popup input:not([type="checkbox"]),
@@ -488,11 +687,6 @@
 
     .popup{
         padding: 20px;
-    }
-
-    /* Leaves out every second date so they do not overlap */
-    #timeline-axis span:nth-child(even){
-        display: none;
     }
 
     /* Owner card: the stub moves to the bottom, so the tear line is horizontal */
@@ -552,5 +746,18 @@
 
     #shelf{
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Very small phones */
+@media (max-width: 350px){
+
+    .warranty-card .card-main .device-drawing{
+        display: none;
+    }
+
+    #favorite-content .card-name{
+        max-width: 100%;
     }
 }

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>WarrantEase | Notifications</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./css/device.css"/>
+        <link rel="stylesheet" href="./css/theme.css"/>
+        <link rel="stylesheet" href="./css/notifications.css"/>
+        <link rel="stylesheet" href="./css/phone.css"/>
+        <link rel="icon" href="./photos/logo.png">
+        <script src="./javascript/storage.js"></script>
+        <script src="./javascript/requireLogin.js"></script>
+        <script src="./javascript/darkmode.js"></script>
+
+
+    </head>
+
+    <body>
+
+        <nav id="side">
+
+            <div id="logo-container">
+                <img id="logo" src="./photos/logo.png" alt="Logo"> 
+            </div>
+            
+            <img id="shrink" src="./photos/left_panel_close_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+
+            <div id="sidebar-main">
+                <img id="home" src="./photos/home_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Home" onclick="window.location.href='mainMenu.html'">
+                <span class="home-word">Home</span>
+
+                <img id="gadget" src="./photos/laptop_mac_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Devices" onclick="window.location.href='mainMenuDevice.html'">
+                <span class="gadget-word">Devices</span>
+
+                <img id="notification" aria-current="page" src="./photos/notifications_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Notifications" onclick="window.location.href='notifications.html'">
+                <span class="notification-word">Notifications</span>
+
+                <img id="analytics" src="./photos/analytics_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+                <span class="analytics-word">Analytics</span>
+
+                <img id="history" src="./photos/history_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+                <span class="history-word">History</span>
+
+            </div>
+
+            <hr id="line">
+
+
+            <div id="sidebar-bottom">
+                <img id="help" src="./photos/help_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Help">
+                <img id="settings" src="./photos/settings.png" alt="Settings">
+                <img id="account" src="./photos/account_circle_50dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png" alt="Account">
+            </div>
+
+            <!-- Bottom bar on phones and tablets, see phone.css -->
+            <a class="bar-word" href="mainMenu.html">Home</a>
+            <a class="bar-word" href="mainMenuDevice.html">Devices</a>
+            <a class="bar-word" href="notifications.html" aria-current="page">Notifications<span id="notification-count" hidden></span></a>
+            <a class="bar-word" href="profile.html">Profile</a>
+
+
+        </nav>
+
+            
+            <div id="settings-container">
+                
+                <button class="dark-mode" type="button" role="switch" aria-checked="true">
+                    <span>Dark mode</span>
+                    <span class="switch"></span>
+                </button>
+
+                <button class="log-out" type="button">Log out</button>
+            </div>
+
+
+
+
+
+        <nav id="top">
+
+            <div class="clock-container">
+                <div id="date-display">Loading date...</div>
+                <div id="time-display">Loading time...</div>
+            </div>
+
+
+            <div id="search-bar">
+                <img class="search-icon" src="./photos/search_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Search">
+                <input type="search" id="search-type" name="search" aria-label="Search devices" placeholder="Search">
+
+
+            </div>
+
+
+
+
+
+
+        </nav>
+        
+
+
+        <main id="notifications-page">
+
+            <h1>Notifications</h1>
+
+            <div id="all-clear" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6a1 1 0 0 1 1-1c2 0 4.500-1.200 7-3 2.500 1.800 5 3 7 3a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                <h2>No warranties ending soon</h2>
+                <p>Devices show here 30 days before their warranty ends, and for 30 days after.</p>
+            </div>
+
+            <section id="ending-box" hidden>
+                <h2>Ending soon</h2>
+                <ul id="ending-list"></ul>
+            </section>
+
+            <section id="ended-box" hidden>
+                <h2>Ended in the last 30 days</h2>
+                <ul id="ended-list"></ul>
+            </section>
+
+        </main>
+
+
+        <script src="./javascript/MainMenu.js"></script>
+        <script src="./javascript/accountIcon.js"></script>
+        <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/deviceParts.js"></script>
+        <script src="./javascript/notificationCount.js"></script>
+        <script src="./javascript/searchBar.js"></script>
+        <script src="./javascript/notifications.js"></script>
+
+
+    </body>
+
+</html>
