@@ -55,11 +55,11 @@
     transition: transform 0.2s ease;
 }
 
-.dark-mode[aria-checked="true"] .switch{
+[role="switch"][aria-checked="true"] .switch{
     background-color: rgb(90, 112, 131);
 }
 
-.dark-mode[aria-checked="true"] .switch::after{
+[role="switch"][aria-checked="true"] .switch::after{
     transform: translateX(18px);
 }
 

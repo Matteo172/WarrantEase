@@ -114,7 +114,12 @@ async function getDevices() {
     return readAllDevices().filter((device) => device.ownerId === user.id).reverse();
 }
 
-async function addDevice(details) {
+function saveAllDevices(devices) {
+    localStorage.setItem(DEVICES_KEY, JSON.stringify(devices));
+}
+
+// receipt is a photo from shrinkPhoto(), or null when there is none
+async function addDevice(details, receipt) {
     const device = {
         ...details,
         id: crypto.randomUUID(),
@@ -122,6 +127,83 @@ async function addDevice(details) {
         inRepair: false
     };
 
-    localStorage.setItem(DEVICES_KEY, JSON.stringify([...readAllDevices(), device]));
+    if (receipt) {
+        await saveReceipt(device.id, receipt);
+    }
+
+    saveAllDevices([...readAllDevices(), device]);
     return device;
+}
+
+// Finds a device, but only if it belongs to the logged in user
+function findOwnDevice(devices, id) {
+    const device = devices.find((device) => device.id === id && device.ownerId === getCurrentUser().id);
+
+    if (!device) {
+        throw new Error('Device not found.');
+    }
+
+    return device;
+}
+
+// receipt: a photo replaces the old one, null removes it, undefined keeps it
+async function updateDevice(id, changes, receipt) {
+    findOwnDevice(readAllDevices(), id);
+
+    if (receipt) {
+        await saveReceipt(id, receipt);
+    } else if (receipt === null) {
+        await deleteReceipt(id);
+    }
+
+    const devices = readAllDevices();
+    const device = Object.assign(findOwnDevice(devices, id), changes);
+    saveAllDevices(devices);
+    return device;
+}
+
+async function deleteDevice(id) {
+    findOwnDevice(readAllDevices(), id);
+    await deleteReceipt(id);
+    saveAllDevices(readAllDevices().filter((device) => device.id !== id));
+}
+
+
+/* Receipt photos */
+
+// Photos are too big for localStorage, so they go in IndexedDB,
+// a larger storage that is also inside this browser.
+function useReceipts(mode, action) {
+    return new Promise((resolve, reject) => {
+        const opening = indexedDB.open('warrantease', 1);
+
+        opening.onupgradeneeded = () => opening.result.createObjectStore('receipts');
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+            const database = opening.result;
+            const transaction = database.transaction('receipts', mode);
+            const request = action(transaction.objectStore('receipts'));
+
+            transaction.oncomplete = () => {
+                database.close();
+                resolve(request.result);
+            };
+            transaction.onabort = () => {
+                database.close();
+                reject(transaction.error);
+            };
+        };
+    });
+}
+
+function getReceipt(deviceId) {
+    return useReceipts('readonly', (receipts) => receipts.get(deviceId));
+}
+
+function saveReceipt(deviceId, photo) {
+    return useReceipts('readwrite', (receipts) => receipts.put(photo, deviceId));
+}
+
+function deleteReceipt(deviceId) {
+    return useReceipts('readwrite', (receipts) => receipts.delete(deviceId));
 }
