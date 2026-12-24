@@ -12,7 +12,9 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="./css/mainMenu.css"/>
+        <link rel="stylesheet" href="./css/theme.css"/>
         <link rel="icon" href="./photos/logo.png">
+        <script src="./javascript/darkmode.js"></script>
 
 
     </head>
@@ -28,7 +30,7 @@
             <img id="shrink" src="./photos/left_panel_close_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" >
 
             <div id="sidebar-main">
-                <img id="home" src="./photos/home_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+                <img id="home" aria-current="page" src="./photos/home_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
                 <span class="home-word">Home</span>
 
                 <img id="gadget" src="./photos/laptop_mac_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" onclick="window.location.href='mainMenuDevice.html'">
@@ -61,7 +63,10 @@
             
             <div id="settings-container">
                 
-                <button class="dark-mode"> </button>
+                <button class="dark-mode" type="button" role="switch" aria-checked="true">
+                    <span>Dark mode</span>
+                    <span class="switch"></span>
+                </button>
             </div>
 
 
