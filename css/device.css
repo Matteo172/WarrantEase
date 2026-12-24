@@ -592,12 +592,11 @@ body{
 }
 
 #empty-message{
-    margin: 0;
-    padding: 48px 24px;
-    text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.233);
-    border-radius: 3vh;
-    background-color: rgba(255, 255, 255, 0.06);
+    margin: 0 0 16px;
+}
+
+#devices-actions[hidden]{
+    display: none;
 }
 
 #device-list{
@@ -854,8 +853,7 @@ body{
     color: rgb(80, 95, 107);
 }
 
-.light-mode .device-card,
-.light-mode #empty-message{
+.light-mode .device-card{
     border-color: rgba(60, 78, 94, 0.2);
     background-color: rgba(255, 255, 255, 0.75);
     box-shadow: 0 0 15px rgba(60, 78, 94, 0.08);
@@ -909,4 +907,96 @@ body{
 .light-mode #device-dialog input[aria-invalid="true"]:not([type="checkbox"]),
 .light-mode #device-dialog select[aria-invalid="true"]{
     border-color: rgb(160, 35, 35);
+}
+
+
+/* Plus button at the end of the device list */
+
+#devices-page button#add-tile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 3vh;
+    background-color: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.85);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#device-list.no-devices{
+    grid-template-columns: 1fr;
+}
+
+#device-list.no-devices #add-tile{
+    min-height: 40vh;
+}
+
+.plus{
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: rgb(75, 95, 112);
+    transition: transform 0.25s ease, background-color 0.2s ease;
+}
+
+.plus::before,
+.plus::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: white;
+    transform: translate(-50%, -50%);
+}
+
+.plus::after{
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+#devices-page button#add-tile:hover,
+#devices-page button#add-tile:focus-visible{
+    border-color: rgb(139, 164, 184);
+    background-color: rgba(139, 164, 184, 0.14);
+    box-shadow: 0 0 24px rgba(139, 164, 184, 0.2);
+    color: white;
+}
+
+#add-tile:hover .plus,
+#add-tile:focus-visible .plus{
+    background-color: rgb(95, 120, 141);
+    transform: scale(1.12) rotate(90deg);
+}
+
+#add-tile:active .plus{
+    transform: scale(1) rotate(90deg);
+}
+
+.light-mode #devices-page button#add-tile{
+    border-color: rgba(60, 78, 94, 0.4);
+    background-color: rgba(255, 255, 255, 0.5);
+    color: rgb(38, 50, 60);
+}
+
+.light-mode #devices-page button#add-tile:hover,
+.light-mode #devices-page button#add-tile:focus-visible{
+    border-color: rgb(75, 95, 112);
+    background-color: white;
+    box-shadow: 0 10px 24px rgba(60, 78, 94, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce){
+    #devices-page button#add-tile,
+    .plus{
+        transition: none;
+    }
 }

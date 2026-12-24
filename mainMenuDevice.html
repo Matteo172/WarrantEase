@@ -110,7 +110,7 @@
                     <p id="device-count"></p>
                 </div>
 
-                <div id="devices-actions">
+                <div id="devices-actions" hidden>
                     <label for="category-filter">Category</label>
                     <select id="category-filter">
                         <option value="">All</option>
@@ -130,8 +130,17 @@
             </div>
 
             <p id="save-message" role="status"></p>
-            <p id="empty-message" hidden></p>
-            <ul id="device-list"></ul>
+            <p id="empty-message" hidden>No devices in this category.</p>
+            <ul id="device-list">
+
+                <li id="add-tile-item">
+                    <button id="add-tile" type="button">
+                        <span class="plus"></span>
+                        <span id="add-tile-text">Add device</span>
+                    </button>
+                </li>
+
+            </ul>
 
         </main>
 

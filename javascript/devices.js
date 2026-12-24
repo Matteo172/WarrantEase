@@ -1,6 +1,9 @@
 const deviceList = document.querySelector('#device-list');
 const deviceCount = document.querySelector('#device-count');
 const emptyMessage = document.querySelector('#empty-message');
+const devicesActions = document.querySelector('#devices-actions');
+const addTileItem = document.querySelector('#add-tile-item');
+const addTileText = document.querySelector('#add-tile-text');
 const categoryFilter = document.querySelector('#category-filter');
 const deviceDialog = document.querySelector('#device-dialog');
 const deviceForm = document.querySelector('#device-form');
@@ -69,16 +72,24 @@ async function showDevices() {
     const category = categoryFilter.value;
     const shown = allDevices.filter((device) => !category || device.category === category);
 
-    deviceList.replaceChildren(...shown.map(makeCard));
+    const hasDevices = allDevices.length > 0;
+
+    // The plus button always stays at the end of the list
+    deviceList.replaceChildren(...shown.map(makeCard), addTileItem);
     deviceCount.textContent = shown.length === 1 ? '1 device' : `${shown.length} devices`;
 
-    emptyMessage.hidden = shown.length > 0;
-    emptyMessage.textContent = allDevices.length === 0
-        ? 'No devices yet. Add your first device to start tracking its warranty.'
-        : 'No devices in this category.';
+    // With no devices, the plus button fills the whole box and the top buttons are hidden
+    deviceList.classList.toggle('no-devices', !hasDevices);
+    addTileText.textContent = hasDevices ? 'Add device' : 'Add your first device';
+    devicesActions.hidden = !hasDevices;
+
+    emptyMessage.hidden = !hasDevices || shown.length > 0;
 }
 
-categoryFilter.addEventListener('change', showDevices);
+categoryFilter.addEventListener('change', () => {
+    saveMessage.textContent = '';
+    showDevices();
+});
 
 
 /* Add device form */
@@ -157,13 +168,16 @@ function readForm() {
     };
 }
 
-document.querySelector('#add-device').addEventListener('click', () => {
+function openDeviceForm() {
     deviceForm.reset();
     Object.keys(checks).concat('services').forEach((fieldName) => setError(fieldName, ''));
     deviceForm.elements.purchaseDate.max = today;
     saveMessage.textContent = '';
     deviceDialog.showModal();
-});
+}
+
+document.querySelector('#add-device').addEventListener('click', openDeviceForm);
+document.querySelector('#add-tile').addEventListener('click', openDeviceForm);
 
 document.querySelector('#cancel-device').addEventListener('click', () => {
     deviceDialog.close();
