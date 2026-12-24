@@ -689,7 +689,7 @@ body{
 /* Buttons and form fields */
 
 #devices-page button,
-#device-dialog button{
+.popup button{
     min-height: 44px;
     padding: 0 20px;
     border: 0.5px solid rgba(255, 255, 255, 0.192);
@@ -703,24 +703,24 @@ body{
 }
 
 #devices-page button:hover,
-#device-dialog button:hover{
+.popup button:hover{
     background-color: #d1d1d1;
     color: black;
 }
 
-#device-dialog #cancel-device:not(:hover){
+.popup .plain-button:not(:hover){
     background-color: transparent;
 }
 
-#device-dialog button:disabled{
+.popup button:disabled{
     opacity: 0.6;
     pointer-events: none;
 }
 
 #category-filter,
-#device-dialog input:not([type="checkbox"]),
-#device-dialog select,
-#device-dialog textarea{
+.popup input:not([type="checkbox"]),
+.popup select,
+.popup textarea{
     box-sizing: border-box;
     min-height: 44px;
     padding: 8px 12px;
@@ -734,15 +734,15 @@ body{
 }
 
 #devices-page :focus-visible,
-#device-dialog :focus-visible{
+.popup :focus-visible{
     outline: 2px solid rgb(139, 164, 184);
     outline-offset: 2px;
 }
 
 
-/* Add device popup */
+/* Popups */
 
-#device-dialog{
+.popup{
     box-sizing: border-box;
     width: min(640px, 92vw);
     max-height: 92vh;
@@ -757,7 +757,7 @@ body{
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.363);
 }
 
-#device-dialog::backdrop{
+.popup::backdrop{
     background-color: rgba(0, 0, 0, 0.6);
 }
 
@@ -803,8 +803,8 @@ body{
     display: none;
 }
 
-#device-dialog input[aria-invalid="true"]:not([type="checkbox"]),
-#device-dialog select[aria-invalid="true"]{
+.popup input[aria-invalid="true"]:not([type="checkbox"]),
+.popup select[aria-invalid="true"]{
     border-color: rgb(255, 150, 150);
 }
 
@@ -828,7 +828,8 @@ body{
     accent-color: rgb(110, 138, 160);
 }
 
-#dialog-buttons{
+.popup-buttons{
+    flex-wrap: wrap;
     display: flex;
     justify-content: flex-end;
     gap: 12px;
@@ -844,7 +845,7 @@ body{
 /* Devices page in light mode */
 
 .light-mode #devices-page,
-.light-mode #device-dialog{
+.light-mode .popup{
     color: rgb(38, 50, 60);
 }
 
@@ -859,16 +860,16 @@ body{
     box-shadow: 0 0 15px rgba(60, 78, 94, 0.08);
 }
 
-.light-mode #device-dialog{
+.light-mode .popup{
     color-scheme: light;
     border-color: rgba(60, 78, 94, 0.18);
     background-color: rgb(250, 251, 252);
 }
 
 .light-mode #category-filter,
-.light-mode #device-dialog input:not([type="checkbox"]),
-.light-mode #device-dialog select,
-.light-mode #device-dialog textarea{
+.light-mode .popup input:not([type="checkbox"]),
+.light-mode .popup select,
+.light-mode .popup textarea{
     border-color: rgba(60, 78, 94, 0.4);
     background-color: white;
     color: rgb(38, 50, 60);
@@ -876,11 +877,11 @@ body{
 }
 
 .light-mode #devices-page button:not(:hover),
-.light-mode #device-dialog button:not(:hover){
+.light-mode .popup button:not(:hover){
     background-color: rgb(75, 95, 112);
 }
 
-.light-mode #device-dialog #cancel-device:not(:hover){
+.light-mode .popup .plain-button:not(:hover){
     border-color: rgba(60, 78, 94, 0.4);
     background-color: transparent;
     color: rgb(38, 50, 60);
@@ -904,8 +905,8 @@ body{
     color: rgb(50, 72, 92);
 }
 
-.light-mode #device-dialog input[aria-invalid="true"]:not([type="checkbox"]),
-.light-mode #device-dialog select[aria-invalid="true"]{
+.light-mode .popup input[aria-invalid="true"]:not([type="checkbox"]),
+.light-mode .popup select[aria-invalid="true"]{
     border-color: rgb(160, 35, 35);
 }
 
@@ -999,4 +1000,160 @@ body{
     .plus{
         transition: none;
     }
+}
+
+
+/* Opening a device card */
+
+.device-card{
+    position: relative;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.device-card:hover{
+    border-color: rgb(139, 164, 184);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.light-mode .device-card:hover{
+    border-color: rgb(75, 95, 112);
+    background-color: white;
+}
+
+#devices-page button.open-device,
+.light-mode #devices-page button.open-device:not(:hover){
+    min-height: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+#devices-page button.open-device:hover{
+    background-color: transparent;
+    color: inherit;
+}
+
+/* Stretches the button over the whole card */
+.open-device::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 3vh;
+}
+
+#devices-page button.open-device:focus-visible{
+    outline: none;
+}
+
+.open-device:focus-visible::after{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+
+/* Device details popup */
+
+#details-title,
+#delete-title{
+    font-size: 22px;
+}
+
+#details-badges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#details-list dd{
+    white-space: pre-line;
+}
+
+#details-dialog h3{
+    margin: 16px 0 8px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+#details-receipt{
+    font-size: 14px;
+}
+
+#details-receipt img{
+    display: block;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 1vh;
+}
+
+.popup button.switch-row,
+.popup button.switch-row:hover,
+.light-mode .popup button.switch-row:not(:hover){
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 16px;
+    background-color: rgba(139, 164, 184, 0.14);
+    color: inherit;
+}
+
+.light-mode .popup button.switch-row{
+    border-color: rgba(60, 78, 94, 0.2);
+}
+
+#details-dialog .popup-buttons{
+    margin-top: 20px;
+}
+
+#delete-device{
+    margin-right: auto;
+}
+
+.popup button.danger:not(:hover){
+    border-color: rgba(250, 175, 175, 0.5);
+    color: rgb(250, 175, 175);
+}
+
+.light-mode .popup button.plain-button.danger:not(:hover){
+    border-color: rgba(160, 35, 35, 0.5);
+    color: rgb(160, 35, 35);
+}
+
+.popup button#confirm-delete:not(:hover){
+    background-color: rgb(150, 40, 40);
+    color: white;
+}
+
+#delete-dialog{
+    width: min(420px, 92vw);
+}
+
+#delete-text{
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* Receipt photo in the form */
+
+#receipt-preview{
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+#receipt-preview[hidden]{
+    display: none;
+}
+
+#receipt-image{
+    max-width: 50%;
+    max-height: 160px;
+    border-radius: 1vh;
 }

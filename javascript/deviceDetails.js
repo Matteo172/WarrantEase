@@ -1,0 +1,106 @@
+// The device details popup: view, In repair switch, edit and delete.
+
+const detailsDialog = document.querySelector('#details-dialog');
+const detailsList = document.querySelector('#details-list');
+const detailsReceipt = document.querySelector('#details-receipt');
+const repairSwitch = document.querySelector('#repair-switch');
+const detailsError = document.querySelector('#details-error');
+const deleteDialog = document.querySelector('#delete-dialog');
+const deleteError = document.querySelector('#delete-error');
+
+let openedDevice = null;
+
+function fillDetails() {
+    const device = openedDevice;
+    const months = device.warrantyMonths;
+
+    document.querySelector('#details-title').textContent = device.name;
+    document.querySelector('#details-badges').replaceChildren(...makeBadges(device));
+    detailsList.replaceChildren(...makeRows([
+        ...getMainRows(device),
+        ['Warranty length', months === 1 ? '1 month' : `${months} months`],
+        ['Time left', describeDaysLeft(device)],
+        ['Serial number', device.serialNumber],
+        ['Notes', device.notes]
+    ]));
+    repairSwitch.setAttribute('aria-checked', device.inRepair);
+}
+
+async function openDetails(device) {
+    openedDevice = device;
+    detailsError.textContent = '';
+    saveMessage.textContent = '';
+    detailsReceipt.replaceChildren();
+    fillDetails();
+    detailsDialog.showModal();
+
+    try {
+        const receipt = await getReceipt(device.id);
+
+        // Stops if another device was opened while the photo was loading
+        if (openedDevice.id !== device.id) {
+            return;
+        }
+
+        if (receipt) {
+            const image = document.createElement('img');
+            image.src = receipt;
+            image.alt = `Receipt for ${device.name}`;
+            detailsReceipt.replaceChildren(image);
+        } else {
+            detailsReceipt.textContent = 'No receipt photo. You can add one with Edit.';
+        }
+    } catch (error) {
+        detailsReceipt.textContent = 'The receipt photo could not be loaded.';
+    }
+}
+
+repairSwitch.addEventListener('click', async () => {
+    detailsError.textContent = '';
+
+    try {
+        openedDevice = await updateDevice(openedDevice.id, { inRepair: !openedDevice.inRepair });
+        fillDetails();
+        await showDevices();
+    } catch (error) {
+        detailsError.textContent = 'The change could not be saved.';
+    }
+});
+
+document.querySelector('#close-details').addEventListener('click', () => {
+    detailsDialog.close();
+});
+
+document.querySelector('#edit-device').addEventListener('click', async () => {
+    const device = openedDevice;
+
+    try {
+        const receipt = await getReceipt(device.id);
+        detailsDialog.close();
+        openDeviceForm(device, receipt);
+    } catch (error) {
+        detailsError.textContent = 'The device could not be opened for editing.';
+    }
+});
+
+document.querySelector('#delete-device').addEventListener('click', () => {
+    deleteError.textContent = '';
+    document.querySelector('#delete-title').textContent = `Delete ${openedDevice.name}?`;
+    deleteDialog.showModal();
+});
+
+document.querySelector('#cancel-delete').addEventListener('click', () => {
+    deleteDialog.close();
+});
+
+document.querySelector('#confirm-delete').addEventListener('click', async () => {
+    try {
+        await deleteDevice(openedDevice.id);
+        await showDevices();
+        deleteDialog.close();
+        detailsDialog.close();
+        saveMessage.textContent = `${openedDevice.name} was deleted.`;
+    } catch (error) {
+        deleteError.textContent = 'The device could not be deleted.';
+    }
+});

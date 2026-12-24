@@ -33,22 +33,26 @@ function makeElement(tag, className, text) {
     return element;
 }
 
-function makeCard(device) {
+function makeBadges(device) {
     const warrantyStatus = getWarrantyStatus(device);
-    const card = makeElement('li', 'device-card', '');
-
-    const heading = makeElement('div', 'device-heading', '');
-    heading.append(
-        makeElement('h2', 'device-name', device.name),
-        makeElement('span', `badge ${warrantyStatus}`, STATUS_LABELS[warrantyStatus])
-    );
+    const badges = [makeElement('span', `badge ${warrantyStatus}`, STATUS_LABELS[warrantyStatus])];
 
     if (device.inRepair) {
-        heading.append(makeElement('span', 'badge repair', 'In repair'));
+        badges.push(makeElement('span', 'badge repair', 'In repair'));
     }
 
-    const details = makeElement('dl', 'device-details', '');
-    const rows = [
+    return badges;
+}
+
+// Turns [label, value] pairs into list rows and skips empty values
+function makeRows(rows) {
+    return rows
+        .filter(([label, value]) => value)
+        .flatMap(([label, value]) => [makeElement('dt', '', label), makeElement('dd', '', value)]);
+}
+
+function getMainRows(device) {
+    return [
         ['Category', device.category],
         ['Brand or model', device.model],
         ['Store', device.store],
@@ -56,13 +60,22 @@ function makeCard(device) {
         ['Covered until', formatDate(getWarrantyEnd(device))],
         ['Covers', device.services.map((service) => SERVICE_LABELS[service]).join(', ')]
     ];
+}
 
-    rows.forEach(([label, value]) => {
-        if (value) {
-            details.append(makeElement('dt', '', label), makeElement('dd', '', value));
-        }
-    });
+// The device name is a button that covers the whole card, so clicking anywhere opens it
+function makeCard(device) {
+    const card = makeElement('li', 'device-card', '');
+    const heading = makeElement('div', 'device-heading', '');
+    const title = makeElement('h2', 'device-name', '');
+    const openButton = makeElement('button', 'open-device', device.name);
+    const details = makeElement('dl', 'device-details', '');
 
+    openButton.type = 'button';
+    openButton.addEventListener('click', () => openDetails(device));
+
+    title.append(openButton);
+    heading.append(title, ...makeBadges(device));
+    details.append(...makeRows(getMainRows(device)));
     card.append(heading, details, makeElement('p', 'days-left', describeDaysLeft(device)));
     return card;
 }
@@ -92,9 +105,15 @@ categoryFilter.addEventListener('change', () => {
 });
 
 
-/* Add device form */
+/* Add and edit form */
 
-const today = toDateText(new Date());
+const receiptInput = document.querySelector('#device-receipt');
+const receiptPreview = document.querySelector('#receipt-preview');
+const receiptImage = document.querySelector('#receipt-image');
+const formError = document.querySelector('#form-error');
+
+let editedDevice = null; // null means a new device is being added
+let newReceipt; // undefined: not changed, null: removed, text: the new photo
 
 // Each check returns an error message, or an empty string when the answer is fine
 const checks = {
@@ -168,16 +187,65 @@ function readForm() {
     };
 }
 
-function openDeviceForm() {
+function showReceiptPreview(photo) {
+    receiptPreview.hidden = !photo;
+    receiptImage.src = photo || '';
+}
+
+// Opens an empty form, or a filled in form when a device is given
+function openDeviceForm(device = null, receipt = null) {
+    editedDevice = device;
+    newReceipt = undefined;
     deviceForm.reset();
-    Object.keys(checks).concat('services').forEach((fieldName) => setError(fieldName, ''));
-    deviceForm.elements.purchaseDate.max = today;
+    formError.textContent = '';
+    Object.keys(checks).concat('services', 'receipt').forEach((fieldName) => setError(fieldName, ''));
+    deviceForm.elements.purchaseDate.max = toDateText(new Date());
+
+    if (device) {
+        ['name', 'category', 'model', 'store', 'purchaseDate', 'warrantyMonths', 'serialNumber', 'notes'].forEach((fieldName) => {
+            deviceForm.elements[fieldName].value = device[fieldName];
+        });
+        deviceForm.querySelectorAll('[name="services"]').forEach((box) => {
+            box.checked = device.services.includes(box.value);
+        });
+    }
+
+    showReceiptPreview(receipt);
+    document.querySelector('#dialog-title').textContent = device ? 'Edit device' : 'Add device';
+    saveButton.textContent = device ? 'Save changes' : 'Save device';
     saveMessage.textContent = '';
     deviceDialog.showModal();
 }
 
-document.querySelector('#add-device').addEventListener('click', openDeviceForm);
-document.querySelector('#add-tile').addEventListener('click', openDeviceForm);
+document.querySelector('#add-device').addEventListener('click', () => openDeviceForm());
+document.querySelector('#add-tile').addEventListener('click', () => openDeviceForm());
+
+receiptInput.addEventListener('change', async () => {
+    const file = receiptInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    setError('receipt', '');
+    saveButton.disabled = true; // wait until the photo is ready
+
+    try {
+        newReceipt = await shrinkPhoto(file);
+        showReceiptPreview(newReceipt);
+    } catch (error) {
+        setError('receipt', error.message);
+    } finally {
+        receiptInput.value = '';
+        saveButton.disabled = false;
+    }
+});
+
+document.querySelector('#remove-receipt').addEventListener('click', () => {
+    newReceipt = null;
+    showReceiptPreview(null);
+    receiptInput.focus();
+});
 
 document.querySelector('#cancel-device').addEventListener('click', () => {
     deviceDialog.close();
@@ -191,21 +259,28 @@ deviceForm.addEventListener('submit', async (e) => {
         return;
     }
 
+    formError.textContent = '';
     saveButton.disabled = true;
 
     try {
-        await addDevice({ ...answers, warrantyMonths: Number(answers.warrantyMonths) });
+        const details = { ...answers, warrantyMonths: Number(answers.warrantyMonths) };
 
-        // Show all devices if the filter would hide the new one
+        if (editedDevice) {
+            await updateDevice(editedDevice.id, details, newReceipt);
+        } else {
+            await addDevice(details, newReceipt);
+        }
+
+        // Show all devices if the filter would hide this one
         if (categoryFilter.value !== answers.category) {
             categoryFilter.value = '';
         }
 
         await showDevices();
         deviceDialog.close();
-        saveMessage.textContent = `${answers.name} was added.`;
+        saveMessage.textContent = `${answers.name} was ${editedDevice ? 'updated' : 'added'}.`;
     } catch (error) {
-        document.querySelector('#services-error').textContent = 'The device could not be saved. Your browser storage may be full.';
+        formError.textContent = 'The device could not be saved. Your browser storage may be full.';
     } finally {
         saveButton.disabled = false;
     }

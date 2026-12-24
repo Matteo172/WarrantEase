@@ -145,7 +145,7 @@
         </main>
 
 
-        <dialog id="device-dialog" aria-labelledby="dialog-title">
+        <dialog id="device-dialog" class="popup" aria-labelledby="dialog-title">
 
             <form id="device-form" novalidate>
 
@@ -216,8 +216,21 @@
                     <textarea id="device-notes" name="notes" rows="2" maxlength="500"></textarea>
                 </div>
 
-                <div id="dialog-buttons" class="wide">
-                    <button id="cancel-device" type="button">Cancel</button>
+                <div class="field wide">
+                    <label for="device-receipt">Receipt photo (optional)</label>
+                    <input type="file" id="device-receipt" name="receipt" accept="image/*" aria-describedby="receipt-error">
+                    <p class="field-error" id="receipt-error"></p>
+
+                    <div id="receipt-preview" hidden>
+                        <img id="receipt-image" alt="Receipt photo preview">
+                        <button id="remove-receipt" class="plain-button" type="button">Remove photo</button>
+                    </div>
+                </div>
+
+                <p class="field-error wide" id="form-error" role="alert"></p>
+
+                <div class="popup-buttons wide">
+                    <button id="cancel-device" class="plain-button" type="button">Cancel</button>
                     <button id="save-device" type="submit">Save device</button>
                 </div>
 
@@ -226,9 +239,53 @@
         </dialog>
 
 
+        <dialog id="details-dialog" class="popup" aria-labelledby="details-title">
+
+            <div class="device-heading">
+                <h2 id="details-title" class="device-name"></h2>
+                <div id="details-badges"></div>
+            </div>
+
+            <dl id="details-list" class="device-details"></dl>
+
+            <button id="repair-switch" class="switch-row" type="button" role="switch" aria-checked="false">
+                <span>In repair</span>
+                <span class="switch"></span>
+            </button>
+
+            <h3>Receipt</h3>
+            <div id="details-receipt"></div>
+
+            <p class="field-error" id="details-error" role="alert"></p>
+
+            <div class="popup-buttons">
+                <button id="delete-device" class="plain-button danger" type="button">Delete</button>
+                <button id="close-details" class="plain-button" type="button">Close</button>
+                <button id="edit-device" type="button">Edit</button>
+            </div>
+
+        </dialog>
+
+
+        <dialog id="delete-dialog" class="popup" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+
+            <h2 id="delete-title" class="device-name"></h2>
+            <p id="delete-text">This also deletes its receipt photo. You cannot undo this.</p>
+            <p class="field-error" id="delete-error" role="alert"></p>
+
+            <div class="popup-buttons">
+                <button id="cancel-delete" class="plain-button" type="button">Cancel</button>
+                <button id="confirm-delete" class="danger" type="button">Delete device</button>
+            </div>
+
+        </dialog>
+
+
         <script src="./javascript/MainMenu.js"></script>
         <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/receipt.js"></script>
         <script src="./javascript/devices.js"></script>
+        <script src="./javascript/deviceDetails.js"></script>
 
 
     </body>
