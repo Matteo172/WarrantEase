@@ -62,10 +62,11 @@
    The mask cuts a half circle at the top and bottom of the tear line. */
 
 #owner-card{
-    --tear: 70%;
+    --tear: 76%;
+    --photo: 35%;
     --notch: 13px;
     display: flex;
-    min-height: 290px;
+    min-height: 300px;
     border-radius: 3vh;
     background-color: rgb(62, 82, 99);
     color: white;
@@ -77,25 +78,84 @@
         radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
 }
 
-#owner-main{
+/* The photo fills the left side, like an ID card */
+#owner-photo{
+    position: relative;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    box-sizing: border-box;
-    width: var(--tear);
-    padding: 24px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--photo);
+    background-color: rgb(42, 56, 68);
+    font-size: 76px;
+    font-weight: 500;
 }
 
-#owner-logo{
-    width: 60px;
-    margin-left: -6px;
+#owner-image{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#owner-info{
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    box-sizing: border-box;
+    width: calc(var(--tear) - var(--photo));
+    padding: 24px;
+    overflow: hidden;
+}
+
+/* Large faint logo printed on the card */
+#owner-info::before{
+    content: "";
+    position: absolute;
+    right: -50px;
+    bottom: -40px;
+    width: 250px;
+    height: 250px;
+    background: url(../photos/logo.png) center / contain no-repeat;
     filter: brightness(0) invert(1);
+    opacity: 0.09;
+    pointer-events: none;
+}
+
+#photo-buttons{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    gap: 8px;
+}
+
+/* Written with two IDs so light mode does not change them: the card is slate in both modes */
+#profile-page #owner-card button:not(:hover){
+    border-color: rgba(255, 255, 255, 0.45);
+    color: white;
+}
+
+#profile-page #owner-card button:focus-visible{
+    outline-color: white;
+}
+
+#profile-page button:disabled{
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+#profile-page button[hidden]{
+    display: none;
 }
 
 #owner-name{
     margin: 0;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 500;
     line-height: 1.25;
     overflow-wrap: anywhere;

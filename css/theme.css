@@ -220,3 +220,21 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+
+/* Profile picture in the sidebar */
+
+#sidebar-bottom #account.has-photo{
+    box-sizing: border-box;
+    width: 2.9vw;
+    height: 2.9vw;
+    padding: 0;
+    object-fit: cover;
+    filter: none;
+}
+
+#account.has-photo:hover,
+#account.has-photo[aria-current="page"]{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}

@@ -102,6 +102,13 @@ function updateName(firstName, lastName) {
     saveAccounts(accounts);
 }
 
+// photo is a picture from cropPhoto(), or null to remove it
+function updateProfilePhoto(photo) {
+    const accounts = readAccounts();
+    findOwnAccount(accounts).photo = photo;
+    saveAccounts(accounts);
+}
+
 // The current password is needed, so nobody else can change it on an open computer
 async function changePassword(currentPassword, newPassword) {
     const { salt, passwordHash } = findOwnAccount(readAccounts());
