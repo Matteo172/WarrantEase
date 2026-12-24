@@ -231,3 +231,92 @@ body{
     color: black;
 
 }
+
+
+/* Phones and tablets: the words on top, one phone rising from the bottom */
+@media (max-width: 1200px){
+
+    body{
+        justify-content: flex-start;
+        min-height: 100vh;
+        overflow: hidden auto;
+    }
+
+    #text-container{
+        top: 0;
+        left: 0;
+        z-index: 1;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 640px;
+        padding: 40px 24px 0;
+    }
+
+    #logo{
+        top: 0;
+        left: 0;
+        width: 72px;
+        animation-name: fadeFromLeftToRight;
+    }
+
+    #headline{
+        top: 0;
+        margin-top: 20px;
+        font-size: min(13.5vw, 88px);
+    }
+
+    #subtext{
+        top: 0;
+        margin: 20px 0 24px;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    #Get-Started{
+        top: 0;
+        width: auto;
+        min-width: 160px;
+        height: 52px;
+        padding: 0 24px;
+        border-radius: 14px;
+        font-size: 18px;
+    }
+
+    /* Takes the space left below the words */
+    #gadget-container{
+        top: 0;
+        left: 0;
+        display: block;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        margin-top: 32px;
+        overflow: hidden;
+    }
+
+    #gadget{
+        display: none;
+    }
+
+    /* The picture has empty space around the phone, so it is wider than the screen */
+    #gadget2{
+        position: absolute;
+        top: -30vw;
+        bottom: auto;
+        left: 50%;
+        width: 180vw;
+        margin-left: -90vw;
+        animation-name: phoneRise;
+    }
+}
+
+@keyframes phoneRise{
+    from{
+        transform: translateY(60vh);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+}
