@@ -103,9 +103,9 @@
 
         <main>
 
-            <h1 id="welcome">Welcome</h1>
-            <p id="welcome-summary"></p>
-            <a id="home-add" class="home-button" href="mainMenuDevice.html?add=1">Add device</a>
+            <div id="welcome-banner">
+                <h1 id="welcome">Welcome</h1>
+            </div>
 
             <div id="summary">
 
@@ -147,13 +147,15 @@
                 </div>
 
                 <div id="analytics-main">
-                    <h2>Coverage timeline</h2>
-                    <ul id="timeline"></ul>
-                    <div id="timeline-axis" hidden>
-                        <span>Today</span>
-                        <span id="axis-end"></span>
+                    <div class="box-heading">
+                        <h2>Coverage timeline</h2>
+                        <p id="timeline-note"></p>
                     </div>
-                    <p id="timeline-note"></p>
+                    <p id="timeline-empty">Devices with an active warranty will show here.</p>
+                    <div id="timeline-chart" hidden>
+                        <ul id="timeline"></ul>
+                        <div id="timeline-axis"></div>
+                    </div>
                 </div>
 
             </div>
@@ -161,7 +163,11 @@
 
             <div id="notifications">
                 <h2>Notifications</h2>
-                <p id="no-expiring">All good. No warranties end in the next 30 days.</p>
+                <div id="no-expiring">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-8 9-4.500-1.500-8-4-8-9V6a1 1 0 0 1 1-1c2 0 4.500-1.200 7-3 2.500 1.800 5 3 7 3a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <h3>No warranties ending soon</h3>
+                    <p>You will see them here 30 days before they end.</p>
+                </div>
                 <ul id="expiring-list"></ul>
             </div>
 
