@@ -56,9 +56,10 @@ function showNoFavorite(hasDevices) {
 
     favoriteBox.classList.remove('warranty-card');
     favoriteContent.replaceChildren(
+        makeDrawing({ category: 'Laptop' }), // only shows on phones
         makeElement('p', '', hasDevices
             ? 'Open a device and turn on Favorite to keep its warranty card here.'
-            : 'Your favorite device’s warranty card will show here.'),
+            : 'Add your first device to see its warranty here.'),
         link
     );
 }
@@ -153,6 +154,7 @@ function showTimeline(devices) {
 
     timelineChart.hidden = shown.length === 0;
     timelineEmpty.hidden = shown.length > 0;
+    timelineChart.parentElement.classList.toggle('nothing-covered', shown.length === 0);
     timelineNote.textContent = hidden > 0 ? `${hidden} more ${hidden === 1 ? 'ends' : 'end'} later` : '';
 
     if (shown.length === 0) {
@@ -176,25 +178,7 @@ function showExpiring(devices) {
         .sort(byEndDate);
 
     noExpiring.hidden = expiring.length > 0;
-    expiringList.replaceChildren(...expiring.map((device) => {
-        const item = document.createElement('li');
-        const link = makeDeviceLink(device, 'expiring-row', '');
-        const daysLeft = getDaysLeft(device);
-        const countdown = makeElement('span', 'countdown', '');
-        const text = makeElement('span', 'expiring-text', '');
-
-        countdown.append(
-            makeElement('strong', '', daysLeft),
-            makeElement('span', '', daysLeft === 1 ? 'day' : 'days')
-        );
-        text.append(
-            makeElement('span', 'expiring-name', device.name),
-            makeElement('span', '', `Ends ${formatDate(getWarrantyEnd(device))}`)
-        );
-        link.append(countdown, text);
-        item.append(link);
-        return item;
-    }));
+    expiringList.replaceChildren(...expiring.map(makeNotificationRow));
 }
 
 
@@ -202,6 +186,9 @@ function showExpiring(devices) {
 
 async function showHome() {
     const devices = await getDevices();
+
+    // phone.css hides the empty boxes with these
+    favoriteBox.closest('main').classList.toggle('no-devices', devices.length === 0);
     showCounts(devices);
     showFavorite(devices);
     showTimeline(devices);

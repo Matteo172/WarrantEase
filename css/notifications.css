@@ -1,0 +1,85 @@
+/* Notifications page. The sidebar and top bar come from device.css and theme.css. */
+
+#notification[aria-current="page"]:not(:hover){
+    background-color: rgb(6, 6, 6);
+}
+
+/* device.css highlights the Devices icon, so this turns it off here */
+#gadget:not(:hover){
+    background-color: transparent;
+}
+
+#notifications-page{
+    position: relative;
+    left: 5.5vw;
+    box-sizing: border-box;
+    width: min(93%, 760px);
+    margin-top: 5vh;
+    padding-bottom: 4vh;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "Roboto Slab", serif;
+}
+
+#notifications-page h1{
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+#notifications-page h2{
+    margin: 28px 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+#notifications-page ul{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#notifications-page a:focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+#all-clear{
+    padding: 14vh 0;
+    text-align: center;
+}
+
+#all-clear svg{
+    width: 96px;
+    fill: none;
+    stroke: rgb(139, 164, 184);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#all-clear h2{
+    margin: 14px 0 6px;
+}
+
+#all-clear p{
+    max-width: 38ch;
+    margin: 0 auto;
+    color: rgba(216, 216, 216, 0.85);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.light-mode #notifications-page{
+    color: rgb(38, 50, 60);
+}
+
+.light-mode #all-clear svg{
+    stroke: rgb(75, 95, 112);
+}
+
+.light-mode #all-clear p{
+    color: rgb(80, 95, 107);
+}
