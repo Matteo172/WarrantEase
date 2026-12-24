@@ -210,3 +210,13 @@
 .light-mode .badge.repair{
     color: rgb(50, 72, 92);
 }
+
+
+/* Device drawings, used on Home and Profile */
+
+.device-drawing{
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
