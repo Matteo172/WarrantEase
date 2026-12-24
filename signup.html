@@ -25,7 +25,7 @@
 
 
 
-            <div id="signup-container">
+            <form id="signup-container" novalidate>
 
                 <div id="logo-header">
                     <img id="logo" src="./photos/logo.png"> 
@@ -37,13 +37,13 @@
                 <div id="user-container">
 
                     <div id="first-name">
-                        <label id="firstNameWord">First Name</label> 
-                        <input type="text" id="firstName" name="email" placeholder="John" required> 
+                        <label id="firstNameWord" for="firstName">First Name</label> 
+                        <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="John" required> 
                     </div>
 
                     <div id="last-name">
-                        <label id="lastNameWord">Last Name</label> 
-                        <input type="text" id="lastName" name="password" placeholder="Doe" required> 
+                        <label id="lastNameWord" for="lastName">Last Name</label> 
+                        <input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder="Doe" required> 
                     </div>
 
                 </div>
@@ -51,15 +51,16 @@
 
                 <div id="email-container">
 
-                    <label id="emailAddressWord">Email</label> 
-                    <input type="email" id="emailAddress" name="email" placeholder="johndoe@example.com" required> 
+                    <label id="emailAddressWord" for="emailAddress">Email</label> 
+                    <input type="email" id="emailAddress" name="email" autocomplete="email" placeholder="johndoe@example.com" required> 
 
-                    <label id="passwordWord">Password</label> 
-                    <input type="password" id="Password" name="password" placeholder="Enter your password" required>
+                    <label id="passwordWord" for="Password">Password</label> 
+                    <input type="password" id="Password" name="password" autocomplete="new-password" placeholder="Enter your password" required>
 
-                    <label id="confirm-password">Confirm Password</label> 
-                    <input type="password" id="confirm" name="password" placeholder="Re-type password" required>
+                    <label id="confirm-password" for="confirm">Confirm Password</label> 
+                    <input type="password" id="confirm" name="confirmPassword" autocomplete="new-password" placeholder="Re-type password" required>
 
+                    <p id="form-message" role="alert"></p>
 
                 </div>
 
@@ -70,23 +71,25 @@
                 </div>
 
                 <div id="continue-with-accounts">
-                    <button id="google" type="submit"><img id="google-logo" src="./photos/Google_Favicon_2025.svg.webp"></button>
-                    <button id="apple" type="submit"><img id="apple-logo" src="./photos/apple-logo4.png"></button>
+                    <button id="google" type="button" aria-label="Continue with Google"><img id="google-logo" src="./photos/Google_Favicon_2025.svg.webp"></button>
+                    <button id="apple" type="button" aria-label="Continue with Apple"><img id="apple-logo" src="./photos/apple-logo4.png"></button>
                 </div>
 
                 <div id="account-container">
                     <span id="account">Already have an account?</span>
-                    <button id="login-button" type="submit" onclick="window.location.href='login.html'">Login</button>
+                    <button id="login-button" type="button" onclick="window.location.href='login.html'">Login</button>
                 </div>
 
-
-
-            </div>
+            </form>
 
             
 
             
         </main>
+
+        <script src="./javascript/storage.js"></script>
+        <script src="./javascript/formMessage.js"></script>
+        <script src="./javascript/signup.js"></script>
 
     </body>
 
