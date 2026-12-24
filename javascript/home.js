@@ -1,13 +1,15 @@
 // Fills the boxes on the Home page.
 
 const DEVICES_PAGE = 'mainMenuDevice.html';
-const TIMELINE_ROWS = 5;
+const TIMELINE_ROWS = 4;
 const DAYS_IN_YEAR = 365;
 
 const favoriteBox = document.querySelector('#favorite-device');
 const favoriteContent = document.querySelector('#favorite-content');
 const timeline = document.querySelector('#timeline');
 const timelineAxis = document.querySelector('#timeline-axis');
+const timelineChart = document.querySelector('#timeline-chart');
+const timelineEmpty = document.querySelector('#timeline-empty');
 const timelineNote = document.querySelector('#timeline-note');
 const expiringList = document.querySelector('#expiring-list');
 const noExpiring = document.querySelector('#no-expiring');
@@ -32,28 +34,6 @@ function listNames(devices) {
 }
 
 
-/* Sentence under the welcome message */
-
-function showSummary(devices) {
-    const summary = document.querySelector('#welcome-summary');
-    const covered = devices.filter((device) => getDaysLeft(device) >= 0).sort(byEndDate);
-
-    if (devices.length === 0) {
-        summary.textContent = 'Add a device to start tracking its warranty.';
-        return;
-    }
-
-    const verb = devices.length === 1 ? 'device is' : 'devices are';
-    let text = `${covered.length} of ${devices.length} ${verb} covered.`;
-
-    if (covered.length > 0) {
-        text += ` ${covered[0].name} ends first, on ${formatDate(getWarrantyEnd(covered[0]))}.`;
-    }
-
-    summary.textContent = text;
-}
-
-
 /* Active, In repair and Out of date */
 
 function showCounts(devices) {
@@ -68,7 +48,9 @@ function showCounts(devices) {
     };
 
     Object.keys(groups).forEach((group) => {
-        document.querySelector(`#${group}-count`).textContent = groups[group].length;
+        const count = document.querySelector(`#${group}-count`);
+        count.textContent = groups[group].length;
+        count.parentElement.classList.toggle('has-devices', groups[group].length > 0);
         document.querySelector(`#${group}-note`).textContent = notes[group];
     });
 }
@@ -119,7 +101,7 @@ function showFavorite(devices) {
         makeElement('span', '', `Bought ${formatDate(start)}`),
         makeElement('span', '', `${daysLeft < 0 ? 'Ended' : 'Ends'} ${formatDate(end)}`)
     );
-    main.append(name, makeElement('p', 'card-model', device.model || device.category), badges, bar, dates);
+    main.append(makeDrawing(device), name, makeElement('p', 'card-model', device.model || device.category), badges, bar, dates);
 
     // Right side: the stub with the days left
     const stub = makeElement('div', 'card-stub', '');
@@ -138,45 +120,59 @@ function showFavorite(devices) {
 
 /* Coverage timeline: one bar per device, from today to its last covered day */
 
+// Writes the date under each of the five lines
+function showAxis(scale) {
+    const labels = [0, 1, 2, 3, 4].map((step) => {
+        const date = new Date();
+        date.setDate(date.getDate() + Math.round(scale * step / 4));
+
+        const text = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        const label = makeElement('span', '', step === 0 ? 'Today' : text);
+        label.style.left = `${step * 25}%`;
+        return label;
+    });
+
+    timelineAxis.replaceChildren(...labels);
+}
+
+function makeTimelineRow(device, scale) {
+    const item = document.createElement('li');
+    const link = makeDeviceLink(device, 'timeline-row', '');
+    const track = makeElement('span', 'timeline-track', '');
+    const bar = makeElement('span', `timeline-bar ${getWarrantyStatus(device)}`, '');
+
+    bar.style.width = `${getDaysLeft(device) / scale * 100}%`;
+    track.append(bar);
+    link.title = `${device.name}: ends ${formatDate(getWarrantyEnd(device))}`;
+    link.append(
+        makeDrawing(device),
+        makeElement('span', 'timeline-name', device.name),
+        makeElement('span', 'timeline-days', describeDaysLeft(device)),
+        track
+    );
+    item.append(link);
+    return item;
+}
+
 function showTimeline(devices) {
     const covered = devices.filter((device) => getDaysLeft(device) >= 0).sort(byEndDate);
     const shown = covered.slice(0, TIMELINE_ROWS);
     const hidden = covered.length - shown.length;
 
-    timelineAxis.hidden = shown.length === 0;
-    timelineNote.textContent = shown.length === 0
-        ? 'Devices with an active warranty will show here.'
-        : hidden > 0 ? `${hidden} more with later end dates` : '';
+    timelineChart.hidden = shown.length === 0;
+    timelineEmpty.hidden = shown.length > 0;
+    timelineNote.textContent = hidden > 0 ? `${hidden} more ${hidden === 1 ? 'ends' : 'end'} later` : '';
 
     if (shown.length === 0) {
-        timeline.replaceChildren();
         return;
     }
 
     // The scale is at least one year, and grows in full years
     const longest = getDaysLeft(shown[shown.length - 1]);
-    const years = Math.max(1, Math.ceil(longest / DAYS_IN_YEAR));
-    const scale = years * DAYS_IN_YEAR;
+    const scale = Math.max(1, Math.ceil(longest / DAYS_IN_YEAR)) * DAYS_IN_YEAR;
 
-    timeline.replaceChildren(...shown.map((device) => {
-        const item = document.createElement('li');
-        const link = makeDeviceLink(device, 'timeline-row', '');
-        const track = makeElement('span', 'timeline-track', '');
-        const bar = makeElement('span', `timeline-bar ${getWarrantyStatus(device)}`, '');
-
-        bar.style.width = `${getDaysLeft(device) / scale * 100}%`;
-        track.append(bar);
-        link.title = `${device.name}: ends ${formatDate(getWarrantyEnd(device))}`;
-        link.append(
-            makeElement('span', 'timeline-name', device.name),
-            track,
-            makeElement('span', 'timeline-days', describeDaysLeft(device))
-        );
-        item.append(link);
-        return item;
-    }));
-
-    document.querySelector('#axis-end').textContent = years === 1 ? 'In 1 year' : `In ${years} years`;
+    timeline.replaceChildren(...shown.map((device) => makeTimelineRow(device, scale)));
+    showAxis(scale);
 }
 
 
@@ -214,7 +210,6 @@ function showExpiring(devices) {
 
 async function showHome() {
     const devices = await getDevices();
-    showSummary(devices);
     showCounts(devices);
     showFavorite(devices);
     showTimeline(devices);
