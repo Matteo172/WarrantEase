@@ -549,7 +549,7 @@ main{
     left: 5.5vw;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr)) 22vw;
-    grid-template-rows: 17vh minmax(0, 1fr) minmax(0, 1.9fr);
+    grid-template-rows: 16vh minmax(0, 1fr) minmax(0, 1.9fr);
     gap: 2vh;
     width: 93vw;
 }
@@ -598,41 +598,26 @@ main{
 }
 
 
-/* Welcome banner: the gadgets photo from the login page fades into the slate */
+/* Welcome banner: Playball's ribbon-like letters match the loops in the logo */
 
 #welcome-banner{
-    position: relative;
     display: flex;
     align-items: center;
-    overflow: hidden;
     border-radius: 3vh;
     background-color: rgb(42, 56, 68);
 }
 
-#welcome-banner::after{
-    content: "";
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 58%;
-    background: url(../photos/tech-gadget-array-stockcake.jpg) center 42% / cover;
-    filter: brightness(1.5);
-    mix-blend-mode: luminosity;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 55%);
-    mask-image: linear-gradient(to right, transparent, black 55%);
-}
-
 #welcome{
-    position: relative;
-    z-index: 1;
-    max-width: 62%;
+    max-width: 100%;
+    box-sizing: border-box;
     margin: 0;
     padding: 0 4vh;
     overflow: hidden;
     color: white;
-    font-family: "Roboto Slab", serif;
-    font-size: 6.4vh;
-    font-weight: 500;
-    line-height: 1.3;
+    font-family: "Playball", "Roboto Slab", serif;
+    font-size: 8.4vh;
+    font-weight: 400;
+    line-height: 1.5;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -830,8 +815,8 @@ main .count{
     position: absolute;
     top: 3vh;
     right: 1.5vh;
-    width: 23vh;
-    height: 23vh;
+    width: 19vh;
+    height: 19vh;
     opacity: 0.5;
     stroke-width: 0.45;
     pointer-events: none;
@@ -856,12 +841,12 @@ main .count{
 /* Long names take up to two lines, and stay clear of the drawing */
 #favorite-content .card-name{
     display: -webkit-box;
-    max-width: calc(100% - 23vh);
+    max-width: calc(100% - 19vh);
     overflow: hidden;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    font-size: 3.8vh;
+    font-size: 3.6vh;
     font-weight: 500;
     line-height: 1.25;
 }
@@ -890,7 +875,7 @@ main .card-link:focus-visible{
 }
 
 #favorite-content .card-model{
-    max-width: calc(100% - 23vh);
+    max-width: calc(100% - 19vh);
     flex-shrink: 0;
     overflow: hidden;
     color: rgba(255, 255, 255, 0.85);
@@ -900,7 +885,7 @@ main .card-link:focus-visible{
 
 .card-badges{
     display: flex;
-    max-width: calc(100% - 23vh);
+    max-width: calc(100% - 19vh);
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 1.4vh;
