@@ -1,0 +1,556 @@
+/* Phone and tablet layout for the pages with the sidebar (Home, Devices, Profile).
+   Load this file last. Wider screens are not affected. */
+
+/* The words under the settings and account icons are only for the bottom bar */
+.bar-word{
+    display: none;
+}
+
+@media (max-width: 1200px){
+
+    body{
+        overflow: visible;
+        overflow-wrap: break-word;
+    }
+
+
+    /* The sidebar becomes a bar at the bottom, where a thumb can reach it */
+
+    #side,
+    #side.expanded{
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 130px));
+        justify-content: center;
+        box-sizing: border-box;
+        width: auto;
+        height: 68px;
+        padding: 4px 8px;
+        border-width: 1px 0 0;
+        border-radius: 0;
+        background-color: rgb(36, 36, 36);
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.3);
+        transition: none;
+    }
+
+    .light-mode #side,
+    .light-mode #side.expanded{
+        background-color: rgb(250, 251, 252);
+        box-shadow: 0 -6px 20px rgba(60, 78, 94, 0.12);
+    }
+
+    /* These two only group icons, so the icons sit directly on the bar */
+    #sidebar-main,
+    #sidebar-bottom{
+        display: contents;
+    }
+
+    /* Notification, Analytics, History and Help come back here once they have pages */
+    #logo-container,
+    #shrink,
+    #line,
+    #side #help,
+    #side #notification,
+    #side #analytics,
+    #side #history,
+    .notification-word,
+    .analytics-word,
+    .history-word{
+        display: none;
+    }
+
+    #side #home,
+    #side #gadget,
+    #side #settings,
+    #side #account{
+        grid-row: 1;
+        box-sizing: border-box;
+        width: 100%;
+        height: 59px;
+        padding: 7px 0 27px;
+        border-radius: 14px;
+        transform: none;
+        cursor: pointer;
+    }
+
+    #side #home,
+    .home-word{
+        grid-column: 1;
+    }
+
+    #side #gadget,
+    .gadget-word{
+        grid-column: 2;
+    }
+
+    #side #settings,
+    #settings-word{
+        grid-column: 3;
+    }
+
+    #side #account,
+    #account-word{
+        grid-column: 4;
+    }
+
+    #side #account.has-photo{
+        justify-self: center;
+        width: 28px;
+        height: 28px;
+        margin-top: 5px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    /* The words let taps go through to the icon behind them */
+    .home-word,
+    .gadget-word,
+    .bar-word{
+        position: static;
+        z-index: 1;
+        display: block;
+        grid-row: 1;
+        align-self: end;
+        padding-bottom: 6px;
+        opacity: 1;
+        color: rgba(216, 216, 216, 0.904);
+        font-family: "Roboto Slab", serif;
+        font-size: 12px;
+        line-height: 16px;
+        text-align: center;
+        text-decoration: none;
+        pointer-events: none;
+    }
+
+    /* This one is a link that covers the icon, so a small profile picture is still easy to tap */
+    #account-word{
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        align-self: stretch;
+        box-sizing: border-box;
+        height: 59px;
+        border-radius: 14px;
+        pointer-events: auto;
+    }
+
+    #account-word:focus-visible{
+        outline: 2px solid rgb(139, 164, 184);
+    }
+
+    .light-mode .bar-word{
+        color: rgb(38, 50, 60);
+    }
+
+
+    /* Settings popup, just above the bar */
+
+    #settings-container.popIn,
+    #settings-container.popOut{
+        top: auto;
+        right: 12px;
+        bottom: 80px;
+        left: auto;
+        box-sizing: border-box;
+        width: 240px;
+        height: auto;
+        padding: 10px;
+        border-radius: 20px;
+        transform-origin: bottom center;
+    }
+
+    .dark-mode,
+    .log-out{
+        padding: 8px 14px;
+        border-radius: 14px;
+        font-size: 16px;
+    }
+
+
+    /* Top bar */
+
+    #top{
+        left: 0;
+        gap: 14px;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: auto;
+        height: auto;
+        margin: 0 12px;
+        padding: 6px 6px 6px 18px;
+        border-radius: 28px;
+    }
+
+    .clock-container{
+        right: 0;
+        flex-shrink: 0;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    #search-bar{
+        left: 0;
+        flex: 1;
+        gap: 0;
+        width: auto;
+        min-width: 0;
+        max-width: 320px;
+        height: 44px;
+    }
+
+    .search-icon{
+        position: absolute;
+        left: 12px;
+        height: 20px;
+    }
+
+    /* 16px, because iPhones zoom in on fields with smaller text */
+    #search-type{
+        min-width: 0;
+        padding: 8px 12px 8px 38px;
+        font-size: 16px;
+    }
+
+
+    /* Home */
+
+    body > main:not([id]){
+        position: static;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: none;
+        gap: 14px;
+        width: auto;
+        margin: 0 12px;
+        padding: 22px 0 88px;
+    }
+
+    #welcome-banner,
+    #summary,
+    #notifications,
+    #analytics-main{
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    #favorite-device{
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    #welcome{
+        padding-left: 4px;
+        font-size: 28px;
+    }
+
+    #summary{
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #active-devices,
+    #in-repair,
+    #out-of-date{
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    #summary > a{
+        grid-template-rows: auto auto;
+        gap: 10px 6px;
+        padding: 14px;
+        border-radius: 20px;
+    }
+
+    .tile-icon{
+        width: 38px;
+        height: 38px;
+    }
+
+    main .count{
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        min-width: 0;
+        font-size: 36px;
+        text-align: right;
+    }
+
+    .tile-label{
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 15px;
+    }
+
+    .tile-note{
+        display: none;
+    }
+
+    #main-course > div,
+    main #notifications{
+        padding: 20px;
+        overflow: visible;
+        border-radius: 22px;
+        font-size: 15px;
+    }
+
+    main h2{
+        font-size: 18px;
+    }
+
+    #no-expiring{
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0 14px;
+        margin-top: 12px;
+        padding: 0;
+        text-align: left;
+    }
+
+    #no-expiring svg{
+        width: 44px;
+        margin: 0;
+        stroke-width: 1.4;
+    }
+
+    #no-expiring h3{
+        flex: 1;
+        font-size: 16px;
+    }
+
+    #no-expiring p{
+        flex-basis: 100%;
+        max-width: none;
+        margin-top: 8px;
+    }
+
+    #expiring-list{
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .expiring-row{
+        gap: 14px;
+        padding: 10px;
+        border-radius: 16px;
+    }
+
+    .countdown{
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .countdown strong{
+        font-size: 24px;
+    }
+
+    .expiring-text{
+        font-size: 14px;
+    }
+
+    .expiring-name{
+        font-size: 16px;
+    }
+
+    #favorite-content{
+        gap: 14px;
+        margin-top: 12px;
+    }
+
+    #main-course > #favorite-device.warranty-card{
+        --notch: 12px;
+        min-height: 250px;
+    }
+
+    .warranty-card h2{
+        top: 20px;
+        left: 20px;
+        z-index: 1;
+    }
+
+    .warranty-card #favorite-content{
+        margin-top: 0;
+    }
+
+    .warranty-card .card-main .device-drawing{
+        top: 16px;
+        right: 8px;
+        width: 66px;
+        height: 66px;
+        stroke-width: 1;
+    }
+
+    .card-main{
+        padding: 58px 20px 20px;
+    }
+
+    #favorite-content .card-name{
+        max-width: calc(100% - 56px);
+        font-size: 22px;
+    }
+
+    #favorite-content .card-model,
+    .card-badges{
+        max-width: 100%;
+    }
+
+    .card-badges{
+        margin: 12px 0 16px;
+    }
+
+    .card-dates{
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .card-stub{
+        margin: 20px 0;
+        padding: 0 10px;
+    }
+
+    .stub-number{
+        font-size: 44px;
+    }
+
+    .stub-services{
+        margin-top: 12px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    #timeline-chart{
+        margin-top: 14px;
+    }
+
+    .timeline-row{
+        gap: 6px 10px;
+        padding: 10px 0;
+    }
+
+    .timeline-row .device-drawing{
+        width: 22px;
+        height: 22px;
+    }
+
+    #timeline-axis{
+        height: 20px;
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+
+    /* Devices and Profile */
+
+    #devices-page,
+    #profile-page{
+        left: 0;
+        width: auto;
+        margin: 26px 12px 0;
+        padding-bottom: 88px;
+    }
+
+    .popup input:not([type="checkbox"]),
+    .popup select,
+    .popup textarea,
+    #status-filter,
+    #category-filter{
+        font-size: 16px;
+    }
+}
+
+
+/* Phones only */
+@media (max-width: 600px){
+
+    /* The labels go above the two filters, side by side */
+    #devices-header > div{
+        width: 100%;
+    }
+
+    #devices-actions{
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: column;
+        gap: 6px 12px;
+    }
+
+    #devices-actions select{
+        width: 100%;
+        min-width: 0;
+    }
+
+    .popup{
+        padding: 20px;
+    }
+
+    /* Leaves out every second date so they do not overlap */
+    #timeline-axis span:nth-child(even){
+        display: none;
+    }
+
+    /* Owner card: the stub moves to the bottom, so the tear line is horizontal */
+    #owner-card{
+        --stub: 76px;
+        --cut: calc(100% - var(--stub));
+        flex-wrap: wrap;
+        min-height: 0;
+        border-radius: 22px;
+        -webkit-mask:
+            radial-gradient(circle var(--notch) at 0 var(--cut), transparent 97%, black) left / 51% 100% no-repeat,
+            radial-gradient(circle var(--notch) at 100% var(--cut), transparent 97%, black) right / 51% 100% no-repeat;
+        mask:
+            radial-gradient(circle var(--notch) at 0 var(--cut), transparent 97%, black) left / 51% 100% no-repeat,
+            radial-gradient(circle var(--notch) at 100% var(--cut), transparent 97%, black) right / 51% 100% no-repeat;
+    }
+
+    #owner-photo{
+        width: 44%;
+        min-height: 250px;
+        font-size: 56px;
+    }
+
+    #owner-info{
+        width: 56%;
+        padding: 18px;
+    }
+
+    #owner-name{
+        font-size: 22px;
+    }
+
+    #owner-email{
+        font-size: 14px;
+    }
+
+    #owner-stub{
+        flex: 0 0 calc(100% - 44px);
+        flex-direction: row;
+        gap: 10px;
+        box-sizing: border-box;
+        height: var(--stub);
+        margin: 0 22px;
+        border-top: 2px dashed rgba(255, 255, 255, 0.4);
+        border-left: none;
+    }
+
+    #owned-count{
+        font-size: 36px;
+    }
+
+    #account-box,
+    #shelf-box{
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    #shelf{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
