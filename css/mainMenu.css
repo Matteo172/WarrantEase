@@ -852,13 +852,6 @@ main .count{
     line-height: 1.25;
 }
 
-.device-drawing{
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .card-link{
     color: inherit;
     text-decoration: none;

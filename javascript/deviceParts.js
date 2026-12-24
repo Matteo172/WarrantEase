@@ -1,5 +1,7 @@
 // Shared by the Home and Devices pages: small pieces used to show a device.
 
+const DEVICES_PAGE = 'mainMenuDevice.html';
+
 const STATUS_LABELS = {
     active: 'Active',
     expiring: 'Expiring soon',
@@ -83,4 +85,11 @@ function makeDrawing(device) {
     svg.setAttribute('aria-hidden', 'true');
     svg.append(path);
     return svg;
+}
+
+// A link that opens the Devices page with this device's details showing
+function makeDeviceLink(device, className, text) {
+    const link = makeElement('a', className, text);
+    link.href = `${DEVICES_PAGE}?device=${encodeURIComponent(device.id)}`;
+    return link;
 }

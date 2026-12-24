@@ -1,0 +1,326 @@
+/* Profile page. The sidebar, top bar, buttons and popups come from device.css and theme.css. */
+
+/* The account icon is marked as the current page */
+#account[aria-current="page"]:not(:hover){
+    background-color: rgb(6, 6, 6);
+}
+
+/* device.css highlights the Devices icon, so this turns it off here */
+#gadget:not(:hover){
+    background-color: transparent;
+}
+
+.light-mode #sidebar-bottom #account[aria-current="page"]:not(:hover){
+    background-color: rgb(46, 38, 31);
+}
+
+#profile-page{
+    position: relative;
+    left: 5.5vw;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2vh;
+    width: 93%;
+    margin-top: 5vh;
+    padding-bottom: 2vh;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "Roboto Slab", serif;
+}
+
+#profile-heading,
+#shelf-box{
+    grid-column: 1 / -1;
+}
+
+#profile-heading{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+}
+
+#profile-page h1{
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+#profile-page h2{
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+#profile-message{
+    margin: 0;
+    color: rgb(160, 215, 180);
+    font-size: 14px;
+}
+
+
+/* Owner card: the partner of the warranty card on Home.
+   The mask cuts a half circle at the top and bottom of the tear line. */
+
+#owner-card{
+    --tear: 70%;
+    --notch: 13px;
+    display: flex;
+    min-height: 290px;
+    border-radius: 3vh;
+    background-color: rgb(62, 82, 99);
+    color: white;
+    -webkit-mask:
+        radial-gradient(circle var(--notch) at var(--tear) 0, transparent 97%, black) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+    mask:
+        radial-gradient(circle var(--notch) at var(--tear) 0, transparent 97%, black) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
+}
+
+#owner-main{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+    width: var(--tear);
+    padding: 24px;
+}
+
+#owner-logo{
+    width: 60px;
+    margin-left: -6px;
+    filter: brightness(0) invert(1);
+}
+
+#owner-name{
+    margin: 0;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+#owner-email{
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#owner-stub{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 22px 0;
+    border-left: 2px dashed rgba(255, 255, 255, 0.4);
+    font-size: 15px;
+}
+
+#owned-count{
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+
+/* Account details and device shelf */
+
+#account-box,
+#shelf-box{
+    box-sizing: border-box;
+    padding: 24px;
+    border: 0.5px solid rgba(255, 255, 255, 0.233);
+    border-radius: 3vh;
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 15px rgba(187, 187, 187, 0.11);
+}
+
+#account-box{
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-row{
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+    border-bottom: 1px solid rgba(148, 148, 148, 0.3);
+}
+
+.detail-row:last-child{
+    border-bottom: none;
+    margin-bottom: -12px;
+}
+
+.detail-text{
+    min-width: 0;
+}
+
+.detail-text p{
+    margin: 0;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.detail-text .detail-label{
+    margin-bottom: 2px;
+    color: rgba(216, 216, 216, 0.8);
+    font-size: 14px;
+}
+
+#profile-page button{
+    flex-shrink: 0;
+    min-width: 104px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2vh;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+#profile-page button:hover{
+    background-color: #d1d1d1;
+    color: black;
+}
+
+#profile-page :focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+#shelf{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 12px -12px -12px;
+    padding: 0;
+    list-style: none;
+}
+
+#shelf:empty{
+    display: none;
+}
+
+.shelf-device{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 10px;
+    border-radius: 2vh;
+    color: inherit;
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.shelf-device:hover{
+    background-color: rgba(139, 164, 184, 0.16);
+}
+
+.shelf-device .device-drawing{
+    width: 76px;
+    height: 76px;
+    margin-bottom: 8px;
+    color: rgb(139, 164, 184);
+    stroke-width: 0.8;
+}
+
+.shelf-name{
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shelf-days{
+    color: rgba(216, 216, 216, 0.8);
+    font-size: 13px;
+}
+
+#empty-shelf{
+    margin: 12px 0 0;
+    font-size: 15px;
+}
+
+#empty-shelf a{
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+
+/* Popups */
+
+.profile-popup{
+    width: min(420px, 92vw);
+}
+
+.profile-popup form{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-popup h2{
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.profile-popup .popup-buttons{
+    margin-top: 4px;
+}
+
+
+/* Light mode */
+
+.light-mode #profile-page{
+    color: rgb(38, 50, 60);
+}
+
+.light-mode #owner-card{
+    color: white;
+}
+
+.light-mode #profile-message{
+    color: rgb(25, 95, 55);
+}
+
+.light-mode #account-box,
+.light-mode #shelf-box{
+    border-color: rgba(60, 78, 94, 0.2);
+    background-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 15px rgba(60, 78, 94, 0.08);
+}
+
+.light-mode .detail-text .detail-label,
+.light-mode .shelf-days{
+    color: rgb(80, 95, 107);
+}
+
+.light-mode #profile-page button:not(:hover){
+    border-color: rgba(60, 78, 94, 0.4);
+}
+
+.light-mode .shelf-device .device-drawing{
+    color: rgb(75, 95, 112);
+}
+
+
+@media (max-width: 900px){
+    #profile-page{
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

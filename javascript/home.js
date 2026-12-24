@@ -1,6 +1,5 @@
 // Fills the boxes on the Home page.
 
-const DEVICES_PAGE = 'mainMenuDevice.html';
 const TIMELINE_ROWS = 4;
 const DAYS_IN_YEAR = 365;
 
@@ -13,13 +12,6 @@ const timelineEmpty = document.querySelector('#timeline-empty');
 const timelineNote = document.querySelector('#timeline-note');
 const expiringList = document.querySelector('#expiring-list');
 const noExpiring = document.querySelector('#no-expiring');
-
-// A link that opens the Devices page with this device's details showing
-function makeDeviceLink(device, className, text) {
-    const link = makeElement('a', className, text);
-    link.href = `${DEVICES_PAGE}?device=${encodeURIComponent(device.id)}`;
-    return link;
-}
 
 function byEndDate(a, b) {
     return getDaysLeft(a) - getDaysLeft(b);
@@ -215,15 +207,6 @@ async function showHome() {
     showTimeline(devices);
     showExpiring(devices);
 }
-
-// Searching from Home opens the Devices page with the results
-document.querySelector('#search-type').addEventListener('keydown', (e) => {
-    const words = e.target.value.trim();
-
-    if (e.key === 'Enter' && words) {
-        window.location.href = `${DEVICES_PAGE}?search=${encodeURIComponent(words)}`;
-    }
-});
 
 if (getCurrentUser()) {
     showHome();

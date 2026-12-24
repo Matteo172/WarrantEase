@@ -82,6 +82,45 @@ async function logIn(email, password) {
     localStorage.setItem(SESSION_KEY, account.id);
 }
 
+// Finds the logged in user's account inside the list
+function findOwnAccount(accounts) {
+    const id = localStorage.getItem(SESSION_KEY);
+    const account = accounts.find((account) => account.id === id);
+
+    if (!account) {
+        throw new Error('Log in again to make this change.');
+    }
+    return account;
+}
+
+function updateName(firstName, lastName) {
+    const accounts = readAccounts();
+    const account = findOwnAccount(accounts);
+
+    account.firstName = firstName.trim();
+    account.lastName = lastName.trim();
+    saveAccounts(accounts);
+}
+
+// The current password is needed, so nobody else can change it on an open computer
+async function changePassword(currentPassword, newPassword) {
+    const { salt, passwordHash } = findOwnAccount(readAccounts());
+
+    if (await hashPassword(currentPassword, salt) !== passwordHash) {
+        throw new Error('Your current password is incorrect.');
+    }
+
+    const newSalt = bytesToText(crypto.getRandomValues(new Uint8Array(16)));
+    const newHash = await hashPassword(newPassword, newSalt);
+
+    // Read again, in case something was saved while the password was being scrambled
+    const accounts = readAccounts();
+    const account = findOwnAccount(accounts);
+    account.salt = newSalt;
+    account.passwordHash = newHash;
+    saveAccounts(accounts);
+}
+
 function logOut() {
     localStorage.removeItem(SESSION_KEY);
 }

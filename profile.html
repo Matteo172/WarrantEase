@@ -1,22 +1,248 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
     <head>
-
+        
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        
+        <title>WarrantEase | Profile</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./css/device.css"/>
+        <link rel="stylesheet" href="./css/theme.css"/>
+        <link rel="stylesheet" href="./css/profile.css"/>
+        <link rel="icon" href="./photos/logo.png">
+        <script src="./javascript/storage.js"></script>
+        <script src="./javascript/requireLogin.js"></script>
+        <script src="./javascript/darkmode.js"></script>
 
-    
+
     </head>
 
-
-
-    
     <body>
-        
-    </body>
 
+        <nav id="side">
+
+            <div id="logo-container">
+                <img id="logo" src="./photos/logo.png" alt="Logo"> 
+            </div>
+            
+            <img id="shrink" src="./photos/left_panel_close_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+
+            <div id="sidebar-main">
+                <img id="home" src="./photos/home_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Home" onclick="window.location.href='mainMenu.html'">
+                <span class="home-word">Home</span>
+
+                <img id="gadget" src="./photos/laptop_mac_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Devices" onclick="window.location.href='mainMenuDevice.html'">
+                <span class="gadget-word">Devices</span>
+
+                <img id="notification" src="./photos/notifications_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+                <span class="notification-word">Notification</span>
+
+                <img id="analytics" src="./photos/analytics_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+                <span class="analytics-word">Analytics</span>
+
+                <img id="history" src="./photos/history_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png">
+                <span class="history-word">History</span>
+
+            </div>
+
+            <hr id="line">
+
+
+            <div id="sidebar-bottom">
+                <img id="help" src="./photos/help_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Help">
+                <img id="settings" src="./photos/settings.png" alt="Settings">
+                <img id="account" aria-current="page" src="./photos/account_circle_50dp_E3E3E3_FILL0_wght400_GRAD0_opsz48.png" alt="Account">
+
+            </div>
+
+
+        </nav>
+
+            
+            <div id="settings-container">
+                
+                <button class="dark-mode" type="button" role="switch" aria-checked="true">
+                    <span>Dark mode</span>
+                    <span class="switch"></span>
+                </button>
+
+                <button class="log-out" type="button">Log out</button>
+            </div>
+
+
+
+
+
+        <nav id="top">
+
+            <div class="clock-container">
+                <div id="date-display">Loading date...</div>
+                <div id="time-display">Loading time...</div>
+            </div>
+
+
+            <div id="search-bar">
+                <img class="search-icon" src="./photos/search_30dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Search">
+                <input type="search" id="search-type" name="search" aria-label="Search devices" placeholder="Search">
+
+
+            </div>
+
+
+
+
+
+
+        </nav>
+        
+
+
+        <main id="profile-page">
+
+            <div id="profile-heading">
+                <h1>Profile</h1>
+                <p id="profile-message" role="status"></p>
+            </div>
+
+
+            <section id="owner-card" aria-label="Owner card">
+
+                <div id="owner-main">
+                    <img id="owner-logo" src="./photos/logo.png" alt="">
+                    <div>
+                        <p id="owner-name"></p>
+                        <p id="owner-email"></p>
+                    </div>
+                </div>
+
+                <div id="owner-stub">
+                    <span id="owned-count">0</span>
+                    <span id="owned-label">devices</span>
+                </div>
+
+            </section>
+
+
+            <section id="account-box">
+
+                <h2>Account details</h2>
+
+                <div class="detail-row">
+                    <div class="detail-text">
+                        <p class="detail-label">Name</p>
+                        <p id="detail-name"></p>
+                    </div>
+                    <button id="edit-name" type="button" aria-label="Edit name">Edit</button>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-text">
+                        <p class="detail-label">Email, used to log in</p>
+                        <p id="detail-email"></p>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-text">
+                        <p class="detail-label">Password</p>
+                        <p>Hidden for your security</p>
+                    </div>
+                    <button id="change-password" type="button" aria-label="Change password">Change</button>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-text">
+                        <p>Log out of WarrantEase on this browser</p>
+                    </div>
+                    <button id="profile-log-out" type="button">Log out</button>
+                </div>
+
+            </section>
+
+
+            <section id="shelf-box">
+                <h2>Your devices</h2>
+                <p id="empty-shelf" hidden>No devices yet. <a href="mainMenuDevice.html?add=1">Add your first device</a></p>
+                <ul id="shelf"></ul>
+            </section>
+
+        </main>
+
+
+        <dialog id="name-dialog" class="popup profile-popup" aria-labelledby="name-title">
+
+            <form id="name-form" novalidate>
+
+                <h2 id="name-title">Edit name</h2>
+
+                <div class="field">
+                    <label for="first-name">First name</label>
+                    <input type="text" id="first-name" name="firstName" maxlength="50" autocomplete="given-name" aria-describedby="first-name-error">
+                    <p class="field-error" id="first-name-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="last-name">Last name</label>
+                    <input type="text" id="last-name" name="lastName" maxlength="50" autocomplete="family-name" aria-describedby="last-name-error">
+                    <p class="field-error" id="last-name-error"></p>
+                </div>
+
+                <div class="popup-buttons">
+                    <button class="plain-button close-popup" type="button">Cancel</button>
+                    <button type="submit">Save name</button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+
+        <dialog id="password-dialog" class="popup profile-popup" aria-labelledby="password-title">
+
+            <form id="password-form" novalidate>
+
+                <h2 id="password-title">Change password</h2>
+
+                <div class="field">
+                    <label for="current-password">Current password</label>
+                    <input type="password" id="current-password" name="currentPassword" autocomplete="current-password" aria-describedby="current-password-error">
+                    <p class="field-error" id="current-password-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="new-password">New password, at least 8 characters</label>
+                    <input type="password" id="new-password" name="newPassword" autocomplete="new-password" aria-describedby="new-password-error">
+                    <p class="field-error" id="new-password-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="confirm-password">Type the new password again</label>
+                    <input type="password" id="confirm-password" name="confirmPassword" autocomplete="new-password" aria-describedby="confirm-password-error">
+                    <p class="field-error" id="confirm-password-error"></p>
+                </div>
+
+                <div class="popup-buttons">
+                    <button class="plain-button close-popup" type="button">Cancel</button>
+                    <button type="submit">Change password</button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+
+        <script src="./javascript/MainMenu.js"></script>
+        <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/deviceParts.js"></script>
+        <script src="./javascript/searchBar.js"></script>
+        <script src="./javascript/profile.js"></script>
+
+
+    </body>
 
 </html>
