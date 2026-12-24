@@ -222,12 +222,59 @@
 }
 
 
+/* Sidebar alignment on laptops. Phones have the bottom bar, see phone.css. */
+
+@media (min-width: 1201px){
+
+    /* Each word shares a grid row with its icon, so they stay level on every screen size */
+    #sidebar-main{
+        display: grid;
+        grid-template-rows: repeat(5, auto);
+        left: 0.25vw;
+    }
+
+    #sidebar-main span{
+        top: 0;
+        bottom: 0;
+        height: fit-content;
+        margin: auto 0;
+        line-height: 1;
+        pointer-events: none; /* clicks go to the icon's row */
+    }
+
+    #sidebar-main .home-word{ grid-row: 1 / 2; }
+    #sidebar-main .gadget-word{ grid-row: 2 / 3; }
+    #sidebar-main .notification-word{ grid-row: 3 / 4; }
+    #sidebar-main .analytics-word{ grid-row: 4 / 5; }
+    #sidebar-main .history-word{ grid-row: 5 / 6; }
+
+    /* Same size for all, so the icons are in one straight line */
+    #sidebar-main img{
+        padding: 0.5vw;
+    }
+
+    #side.expanded #sidebar-main img{
+        padding-right: 12vw;
+    }
+
+    #sidebar-bottom{
+        left: 0.3vw;
+    }
+
+    /* Level with the profile picture */
+    #settings.expanded{
+        transform: translate(11.8vw, calc(2.9vh + 1.85vw));
+    }
+}
+
+
 /* Profile picture in the sidebar */
 
 #sidebar-bottom #account.has-photo{
     box-sizing: border-box;
-    width: 2.9vw;
-    height: 2.9vw;
+    width: 2.3vw;
+    height: 2.3vw;
+    margin: 0.3vw;
     padding: 0;
     object-fit: cover;
     filter: none;
