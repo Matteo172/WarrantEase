@@ -2,7 +2,7 @@
 
 const MAX_PHOTO_SIDE = 1600; // pixels
 const MAX_PHOTO_LENGTH = 900000; // stays under the 1 MB limit of one Firestore document later
-const PROFILE_PHOTO_SIDE = 320; // pixels
+const PROFILE_PHOTO_SIDE = 480; // pixels
 
 async function openPhoto(file) {
     try {
