@@ -289,8 +289,45 @@
     #top.phone-date{
         width: 100%;
         max-width: 720px;
-        margin: 16px auto 0;
+        margin: 24px auto 0;
         padding: 0 16px;
+    }
+
+    /* A slate panel behind the welcome, with the logo printed on it.
+       The warranty card overlaps its lower edge. */
+    #top.phone-date{
+        position: static;
+        z-index: 0;
+    }
+
+    .phone-date::before,
+    .phone-date::after{
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 236px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .phone-date::before{
+        background-color: rgb(42, 56, 68);
+    }
+
+    .phone-date::after{
+        background: url(../photos/logo.png) right -36px top -46px / 250px no-repeat;
+        filter: brightness(0) invert(1);
+        opacity: 0.07;
+    }
+
+    .light-mode .phone-date::before{
+        background-color: rgb(200, 212, 222);
+    }
+
+    .light-mode .phone-date::after{
+        opacity: 0.4;
     }
 
     .phone-search .clock-container,
@@ -327,10 +364,12 @@
        Notifications have their own page here. */
 
     body > main:not([id]){
-        position: static;
+        position: relative; /* in front of the welcome panel */
+        inset: auto;
+        z-index: 1;
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 16px;
         box-sizing: border-box;
         width: 100%;
         max-width: 720px;
@@ -344,8 +383,9 @@
 
     #welcome{
         padding: 0;
+        margin-bottom: 8px;
         white-space: normal;
-        font-size: 32px;
+        font-size: 34px;
         line-height: 1.25;
     }
 
@@ -365,8 +405,8 @@
     #summary{
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 14px 0;
-        border-radius: 20px;
+        padding: 18px 0 16px;
+        border-radius: 22px;
         background-color: rgba(255, 255, 255, 0.06);
     }
 
@@ -378,12 +418,13 @@
     #summary > a.has-devices,
     .light-mode #summary > a,
     .light-mode #summary > a.has-devices{
-        display: flex;
+        display: grid;
         grid-row: auto;
         grid-column: auto;
-        flex-direction: column;
+        grid-template-rows: auto auto;
+        grid-template-columns: 1fr auto auto 1fr;
         align-items: center;
-        gap: 4px;
+        gap: 8px;
         padding: 2px 4px;
         border: none;
         border-radius: 0;
@@ -398,13 +439,20 @@
         border-left: 1px solid rgba(148, 148, 148, 0.3);
     }
 
-    .tile-icon,
     .tile-note{
         display: none;
     }
 
+    .tile-icon{
+        grid-row: 1;
+        grid-column: 2;
+        width: 34px;
+        height: 34px;
+    }
+
     main .count{
-        order: -1;
+        grid-row: 1;
+        grid-column: 3;
         align-self: auto;
         min-width: 0;
         font-size: 30px;
@@ -440,6 +488,9 @@
     }
 
     .tile-label{
+        grid-row: 2;
+        grid-column: 1 / -1;
+        text-align: center;
         font-size: 14px;
         font-weight: 400;
     }
@@ -455,12 +506,13 @@
         font-size: 15px;
     }
 
-    /* No favorite yet: an empty warranty card */
+    /* No favorite yet: a blank warranty card */
     #main-course > #favorite-device:not(.warranty-card){
-        padding: 32px 24px;
-        border: 2px dashed rgba(139, 164, 184, 0.5);
-        background: none;
+        padding: 28px 24px;
+        border: none;
+        background-color: rgb(62, 82, 99);
         box-shadow: none;
+        color: white;
     }
 
     #favorite-device:not(.warranty-card) h2{
@@ -468,28 +520,85 @@
     }
 
     #favorite-device:not(.warranty-card) #favorite-content{
+        gap: 20px;
+        margin: 0;
+    }
+
+    #favorite-device:not(.warranty-card) p{
+        max-width: 22ch;
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    #favorite-device .home-button{
+        background-color: white;
+        color: rgb(38, 50, 60);
+    }
+
+    main #favorite-device a:focus-visible{
+        outline-color: white;
+    }
+
+    /* The first device: the part below the tear line is a choice of device types */
+    #main-course > #favorite-device.first-device{
+        --types: 246px;
+        --cut: calc(100% - var(--types));
+        --hole: radial-gradient(circle 12px at 0 var(--cut), transparent 97%, black) left / 51% 100% no-repeat,
+            radial-gradient(circle 12px at 100% var(--cut), transparent 97%, black) right / 51% 100% no-repeat;
+        padding-bottom: 0;
+        -webkit-mask: var(--hole);
+        mask: var(--hole);
+    }
+
+    #favorite-content > .device-types{
+        display: grid;
+        grid-template-rows: auto 1fr 1fr;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px 8px;
+        box-sizing: border-box;
+        width: 100%;
+        height: var(--types);
+        margin-top: 8px;
+        padding: 18px 0 22px;
+        border-top: 2px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    .device-types h3{
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: 15px;
+        font-weight: 400;
+    }
+
+    .device-types a{
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 16px;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 14px;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 12px;
+        line-height: 1.2;
         text-align: center;
-        text-wrap: balance;
+        text-decoration: none;
     }
 
-    #favorite-content > .device-drawing{
-        display: block;
-        width: 88px;
-        height: 88px;
-        color: rgb(139, 164, 184);
-        stroke-width: 0.8;
+    .device-types a:active{
+        background-color: rgba(255, 255, 255, 0.24);
     }
 
-    /* Nothing to count yet, so only the empty card shows */
+    .device-types .device-drawing{
+        width: 32px;
+        height: 32px;
+        stroke-width: 1.2;
+    }
+
+    /* Nothing to count yet, so only the blank card shows */
     .no-devices #summary,
     #main-course > .nothing-covered{
         display: none;
-    }
-
-    .no-devices > #main-course > #favorite-device:not(.warranty-card){
-        padding: 64px 24px;
     }
 
     .home-button{
@@ -498,12 +607,16 @@
         font-size: 16px;
     }
 
-    /* The timeline sits on the page without a box, and without the date lines */
+    /* The timeline is a list here, without the date lines */
     #main-course > #analytics-main{
-        padding: 6px 4px;
+        padding: 20px 18px 12px;
         border: none;
-        background: none;
+        background-color: rgba(255, 255, 255, 0.06);
         box-shadow: none;
+    }
+
+    .light-mode #main-course > #analytics-main{
+        background-color: rgba(255, 255, 255, 0.75);
     }
 
     #timeline-chart{
@@ -520,14 +633,36 @@
     }
 
     .timeline-row{
-        gap: 8px 10px;
-        padding: 10px 0;
+        gap: 1px 14px;
+        padding: 12px 0;
     }
 
     .timeline-row .device-drawing{
-        width: 24px;
-        height: 24px;
-        margin-left: 0;
+        grid-row: 1 / span 3;
+        box-sizing: border-box;
+        width: 54px;
+        height: 54px;
+        margin: 0;
+        padding: 12px;
+        border-radius: 16px;
+        background-color: rgba(139, 164, 184, 0.18);
+        color: rgb(195, 214, 230);
+        stroke-width: 1.3;
+    }
+
+    .light-mode .timeline-row .device-drawing{
+        color: rgb(50, 72, 92);
+    }
+
+    .timeline-end{
+        display: block;
+        grid-column: 2 / -1;
+        color: rgba(216, 216, 216, 0.8);
+        font-size: 13px;
+    }
+
+    .light-mode .timeline-end{
+        color: rgb(80, 95, 107);
     }
 
     .timeline-name,
@@ -540,7 +675,9 @@
     }
 
     .timeline-track{
-        height: 8px;
+        grid-column: 2 / -1;
+        height: 6px;
+        margin-top: 6px;
         overflow: hidden;
         border-radius: 4px;
         background-color: rgba(139, 164, 184, 0.2);
@@ -577,7 +714,7 @@
 
     #main-course > #favorite-device.warranty-card{
         --notch: 12px;
-        min-height: 250px;
+        min-height: 240px;
     }
 
     .warranty-card h2{
@@ -617,17 +754,42 @@
     }
 
     .card-dates{
-        margin-top: 10px;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: auto;
         font-size: 14px;
     }
 
     .card-stub{
         margin: 20px 0;
-        padding: 0 10px;
+        padding: 0 7px;
     }
 
+    /* A ring around the days left shows how much of the warranty remains.
+       home.js sets --left. It replaces the bar on the left side. */
     .stub-number{
-        font-size: 44px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: min(92px, 100%);
+        margin-bottom: 8px;
+        aspect-ratio: 1;
+        font-size: 30px;
+    }
+
+    .stub-number::before{
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(white var(--left), rgba(255, 255, 255, 0.22) 0);
+        -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 8px), black calc(100% - 7px));
+        mask: radial-gradient(closest-side, transparent calc(100% - 8px), black calc(100% - 7px));
+    }
+
+    .coverage-bar{
+        display: none;
     }
 
     .stub-services{

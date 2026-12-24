@@ -119,7 +119,8 @@ document.querySelector('#confirm-delete').addEventListener('click', async () => 
 
 /* Start the page */
 
-// Home can open this page with ?search=words, ?status=active, ?device=id or ?add=1
+// Home can open this page with ?search=words, ?status=active, ?device=id,
+// ?add=1 or ?add=1&category=Laptop
 async function startPage() {
     const address = new URLSearchParams(window.location.search);
     searchInput.value = address.get('search') || '';
@@ -136,6 +137,7 @@ async function startPage() {
         openDetails(device);
     } else if (address.has('add')) {
         openDeviceForm();
+        deviceForm.elements.category.value = address.get('category') || '';
     }
 
     // Cleans the address, so refreshing does not open the popup again
