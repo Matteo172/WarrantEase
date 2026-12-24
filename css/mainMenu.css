@@ -1186,7 +1186,8 @@ main #favorite-content .badge{
     background-color: rgb(184, 122, 20);
 }
 
-/* The drawing in the empty favorite box is only for phones */
-#favorite-content > .device-drawing{
+/* These are only for phones, see phone.css */
+#favorite-content > .device-types,
+.timeline-end{
     display: none;
 }

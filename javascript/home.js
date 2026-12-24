@@ -55,13 +55,32 @@ function showNoFavorite(hasDevices) {
     link.href = hasDevices ? DEVICES_PAGE : `${DEVICES_PAGE}?add=1`;
 
     favoriteBox.classList.remove('warranty-card');
+    favoriteBox.classList.toggle('first-device', !hasDevices);
     favoriteContent.replaceChildren(
-        makeDrawing({ category: 'Laptop' }), // only shows on phones
         makeElement('p', '', hasDevices
             ? 'Open a device and turn on Favorite to keep its warranty card here.'
             : 'Add your first device to see its warranty here.'),
         link
     );
+
+    if (!hasDevices) {
+        favoriteContent.append(makeDeviceTypes());
+    }
+}
+
+// Buttons that open the add form with the category already chosen. Only shows on phones.
+function makeDeviceTypes() {
+    const types = makeElement('div', 'device-types', '');
+    types.append(makeElement('h3', '', 'Or start with a type'));
+
+    Object.keys(DRAWINGS).forEach((category) => {
+        const link = makeElement('a', '', '');
+        link.href = `${DEVICES_PAGE}?add=1&category=${encodeURIComponent(category)}`;
+        link.append(makeDrawing({ category }), makeElement('span', '', category));
+        types.append(link);
+    });
+
+    return types;
 }
 
 function showFavorite(devices) {
@@ -106,7 +125,9 @@ function showFavorite(devices) {
         makeElement('span', 'stub-services', `Covers ${getServiceNames(device).toLowerCase()}`)
     );
 
+    favoriteBox.classList.remove('first-device');
     favoriteBox.classList.add('warranty-card');
+    favoriteBox.style.setProperty('--left', `${percentLeft}%`); // for the ring on phones
     favoriteContent.replaceChildren(main, stub);
 }
 
@@ -141,6 +162,7 @@ function makeTimelineRow(device, scale) {
         makeDrawing(device),
         makeElement('span', 'timeline-name', device.name),
         makeElement('span', 'timeline-days', describeDaysLeft(device)),
+        makeElement('span', 'timeline-end', `Ends ${formatDate(getWarrantyEnd(device))}`), // only shows on phones
         track
     );
     item.append(link);
