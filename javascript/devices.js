@@ -5,6 +5,7 @@ const devicesActions = document.querySelector('#devices-actions');
 const addTileItem = document.querySelector('#add-tile-item');
 const addTileText = document.querySelector('#add-tile-text');
 const categoryFilter = document.querySelector('#category-filter');
+const statusFilter = document.querySelector('#status-filter');
 const deviceDialog = document.querySelector('#device-dialog');
 const deviceForm = document.querySelector('#device-form');
 const saveMessage = document.querySelector('#save-message');
@@ -43,9 +44,13 @@ function matchesCategory(device) {
     return !categoryFilter.value || device.category === categoryFilter.value;
 }
 
+function matchesStatus(device) {
+    return !statusFilter.value || getStatusGroup(device) === statusFilter.value;
+}
+
 async function showDevices() {
     const allDevices = await getDevices();
-    const shown = allDevices.filter((device) => matchesCategory(device) && matchesSearch(device));
+    const shown = allDevices.filter((device) => matchesCategory(device) && matchesStatus(device) && matchesSearch(device));
     const hasDevices = allDevices.length > 0;
 
     // The plus button always stays at the end of the list
@@ -60,7 +65,7 @@ async function showDevices() {
     emptyMessage.hidden = !hasDevices || shown.length > 0;
     emptyMessage.textContent = searchInput.value.trim()
         ? 'No devices match your search.'
-        : 'No devices in this category.';
+        : 'No devices match these filters.';
 }
 
 function updateResults() {
@@ -69,6 +74,7 @@ function updateResults() {
 }
 
 categoryFilter.addEventListener('change', updateResults);
+statusFilter.addEventListener('change', updateResults);
 searchInput.addEventListener('input', updateResults);
 
 
@@ -232,17 +238,18 @@ deviceForm.addEventListener('submit', async (e) => {
     try {
         const details = { ...answers, warrantyMonths: Number(answers.warrantyMonths) };
 
-        if (editedDevice) {
-            await updateDevice(editedDevice.id, details, newReceipt);
-        } else {
-            await addDevice(details, newReceipt);
-        }
+        const saved = editedDevice
+            ? await updateDevice(editedDevice.id, details, newReceipt)
+            : await addDevice(details, newReceipt);
 
-        // Clear the filter or search if it would hide this device
-        if (!matchesCategory(answers)) {
+        // Clear the filters or search if they would hide this device
+        if (!matchesCategory(saved)) {
             categoryFilter.value = '';
         }
-        if (!matchesSearch(answers)) {
+        if (!matchesStatus(saved)) {
+            statusFilter.value = '';
+        }
+        if (!matchesSearch(saved)) {
             searchInput.value = '';
         }
 

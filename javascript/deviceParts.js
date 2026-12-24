@@ -38,6 +38,18 @@ function makeRows(rows) {
         .flatMap(([label, value]) => [makeElement('dt', '', label), makeElement('dd', '', value)]);
 }
 
+function getServiceNames(device) {
+    return device.services.map((service) => SERVICE_LABELS[service]).join(', ');
+}
+
+// Each device is in one group only: in repair comes first, then active or out of date
+function getStatusGroup(device) {
+    if (device.inRepair) {
+        return 'repair';
+    }
+    return getWarrantyStatus(device) === 'expired' ? 'expired' : 'active';
+}
+
 function getMainRows(device) {
     return [
         ['Category', device.category],
@@ -45,6 +57,6 @@ function getMainRows(device) {
         ['Store', device.store],
         ['Purchased', formatDate(parseDate(device.purchaseDate))],
         ['Covered until', formatDate(getWarrantyEnd(device))],
-        ['Covers', device.services.map((service) => SERVICE_LABELS[service]).join(', ')]
+        ['Covers', getServiceNames(device)]
     ];
 }

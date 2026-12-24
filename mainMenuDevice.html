@@ -111,6 +111,14 @@
                 </div>
 
                 <div id="devices-actions" hidden>
+                    <label for="status-filter">Status</label>
+                    <select id="status-filter">
+                        <option value="">All</option>
+                        <option value="active">Active</option>
+                        <option value="repair">In repair</option>
+                        <option value="expired">Out of date</option>
+                    </select>
+
                     <label for="category-filter">Category</label>
                     <select id="category-filter">
                         <option value="">All</option>
@@ -130,7 +138,7 @@
             </div>
 
             <p id="save-message" role="status"></p>
-            <p id="empty-message" hidden>No devices in this category.</p>
+            <p id="empty-message" hidden>No devices match these filters.</p>
             <ul id="device-list">
 
                 <li id="add-tile-item">
