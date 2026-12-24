@@ -694,3 +694,82 @@ body{
 .light-mode #welcome{
     color: rgb(38, 50, 60);
 }
+
+
+/* Text inside the Home boxes */
+
+#summary > div,
+#main-course > div,
+main #notifications{
+    flex-direction: column;
+    padding: 2.5vh;
+    overflow: auto;
+    font-family: "Roboto Slab", serif;
+    font-size: max(2vh, 14px);
+    line-height: 1.5;
+    scrollbar-width: thin;
+}
+
+main h2{
+    margin: 0;
+    font-size: max(2.3vh, 15px);
+    font-weight: 500;
+}
+
+main p{
+    margin: 1vh 0 0;
+}
+
+main .count{
+    margin: auto 0 0;
+    font-size: 8vh;
+    line-height: 1;
+}
+
+.device-link,
+.home-link{
+    color: inherit;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.device-link:hover,
+.home-link:hover{
+    text-decoration-thickness: 2px;
+}
+
+.device-link:focus-visible,
+.home-link:focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 3px;
+}
+
+.home-link{
+    display: inline-block;
+    margin-top: 1.5vh;
+}
+
+main .favorite-name{
+    margin-top: 2vh;
+    font-size: 3.2vh;
+}
+
+.favorite-badges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1.5vh 0 2vh;
+}
+
+#expiring-list{
+    margin: 1vh 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#expiring-list li{
+    display: flex;
+    flex-direction: column;
+    padding: 1.5vh 0;
+    border-bottom: 1px solid rgba(148, 148, 148, 0.3);
+}
