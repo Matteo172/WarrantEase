@@ -1,6 +1,11 @@
-// Shows the logged in user's details, and lets them change their name and password.
+// Shows the logged in user's details, and lets them change their picture, name and password.
 
 const profileMessage = document.querySelector('#profile-message');
+const photoError = document.querySelector('#photo-error');
+const photoInput = document.querySelector('#photo-input');
+const ownerImage = document.querySelector('#owner-image');
+const choosePhotoButton = document.querySelector('#choose-photo');
+const removePhotoButton = document.querySelector('#remove-photo');
 const nameDialog = document.querySelector('#name-dialog');
 const nameForm = document.querySelector('#name-form');
 const passwordDialog = document.querySelector('#password-dialog');
@@ -17,6 +22,24 @@ function showProfile() {
     document.querySelector('#owner-email').textContent = user.email;
     document.querySelector('#detail-name').textContent = fullName;
     document.querySelector('#detail-email').textContent = user.email;
+    showPhoto(user);
+}
+
+// Shows the picture, or the user's initials when there is none
+function showPhoto(user) {
+    const hasPhoto = Boolean(user.photo);
+
+    document.querySelector('#owner-initials').textContent = (user.firstName[0] + user.lastName[0]).toUpperCase();
+    ownerImage.hidden = !hasPhoto;
+    removePhotoButton.hidden = !hasPhoto;
+    choosePhotoButton.textContent = hasPhoto ? 'Change photo' : 'Add photo';
+
+    if (hasPhoto) {
+        ownerImage.src = user.photo;
+    } else {
+        ownerImage.removeAttribute('src');
+    }
+    showAccountIcon();
 }
 
 function makeShelfItem(device) {
@@ -39,6 +62,56 @@ async function showShelf() {
     document.querySelector('#owned-label').textContent = devices.length === 1 ? 'device' : 'devices';
     document.querySelector('#shelf').replaceChildren(...devices.map(makeShelfItem));
     document.querySelector('#empty-shelf').hidden = devices.length > 0;
+}
+
+
+function clearMessages() {
+    profileMessage.textContent = '';
+    photoError.textContent = '';
+}
+
+
+/* Profile picture */
+
+choosePhotoButton.addEventListener('click', () => photoInput.click());
+
+photoInput.addEventListener('change', async () => {
+    const file = photoInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    clearMessages();
+    choosePhotoButton.disabled = true;
+
+    try {
+        const photo = await cropPhoto(file);
+        savePhoto(photo, 'Photo saved.');
+    } catch (error) {
+        photoError.textContent = error.message;
+    } finally {
+        photoInput.value = ''; // so the same photo can be chosen again
+        choosePhotoButton.disabled = false;
+    }
+});
+
+removePhotoButton.addEventListener('click', () => {
+    clearMessages();
+    savePhoto(null, 'Photo removed.');
+    choosePhotoButton.focus(); // the remove button is now hidden
+});
+
+function savePhoto(photo, message) {
+    try {
+        updateProfilePhoto(photo);
+    } catch (error) {
+        photoError.textContent = 'The photo could not be saved.';
+        return;
+    }
+
+    showProfile();
+    profileMessage.textContent = message;
 }
 
 
@@ -69,7 +142,7 @@ function checkFields(checks) {
 function openPopup(dialog, form) {
     form.reset();
     form.querySelectorAll('input').forEach((input) => setFieldError(input, ''));
-    profileMessage.textContent = '';
+    clearMessages();
     dialog.showModal();
 }
 

@@ -107,13 +107,28 @@
             <div id="profile-heading">
                 <h1>Profile</h1>
                 <p id="profile-message" role="status"></p>
+                <p id="photo-error" class="field-error" role="alert"></p>
             </div>
 
 
             <section id="owner-card" aria-label="Owner card">
 
                 <div id="owner-main">
-                    <img id="owner-logo" src="./photos/logo.png" alt="">
+                    <div id="owner-top">
+                        <div id="owner-photo">
+                            <span id="owner-initials" aria-hidden="true"></span>
+                            <img id="owner-image" alt="Your profile picture" hidden>
+                        </div>
+
+                        <div id="photo-buttons">
+                            <button id="choose-photo" type="button">Add photo</button>
+                            <button id="remove-photo" type="button" hidden>Remove photo</button>
+                            <input type="file" id="photo-input" accept="image/*" aria-label="Profile picture" hidden>
+                        </div>
+
+                        <img id="owner-logo" src="./photos/logo.png" alt="">
+                    </div>
+
                     <div>
                         <p id="owner-name"></p>
                         <p id="owner-email"></p>
@@ -237,8 +252,10 @@
 
 
         <script src="./javascript/MainMenu.js"></script>
+        <script src="./javascript/accountIcon.js"></script>
         <script src="./javascript/warranty.js"></script>
         <script src="./javascript/deviceParts.js"></script>
+        <script src="./javascript/photos.js"></script>
         <script src="./javascript/searchBar.js"></script>
         <script src="./javascript/profile.js"></script>
 
