@@ -1,28 +1,33 @@
 # WarrantEase
 
-WarrantEase helps gadget owners keep track of their device warranties. Add a device once, and it shows when the warranty ends, how many days are left, what it covers and where the receipt is.
+WarrantEase connects gadget owners with the stores they buy from. Scan the code on a store receipt to save a gadget and its warranty, see when the coverage ends, and message the store to ask a question or request an appointment.
 
 It is built with plain HTML, CSS and JavaScript, with no frameworks and nothing to install.
 
 > This is a prototype. All data is saved only in the browser you use, so please don't use a real password.
 
+## How it works
+
+1. A store sells a gadget and makes a receipt in WarrantEase, with a QR code and an 8-digit number.
+2. The gadget owner scans the code or types the number. The gadget and what its warranty covers are saved automatically.
+3. WarrantEase counts down the days left and marks the warranties that end soon.
+4. When something needs fixing, the owner messages the store and requests an appointment.
+
+Gadgets from other stores can be added by hand.
+
 ## Features
 
+### For gadget owners
+
 **Devices**
-- Add, edit and delete devices, with the store, purchase date, warranty length, serial number and notes
-- Choose what the warranty covers: repair, replacement or cleaning
-- Attach a photo of the receipt
+- Add a device with its receipt code: scan it with a camera, upload a photo of the receipt, or type the number
+- Or add a device by hand, with its store, purchase date, warranty length, serial number, notes and receipt photo
+- See if the warranty covers repair, replacement or cleaning
 - Search, and filter by status or category
 - Mark a device as in repair, or as your favorite
 
-**Receipt codes**
-- Stores sign up with a store account and make receipts with a QR code and an 8-digit number
-- Gadget owners scan the QR code with a camera, upload a photo of the receipt, or type the number
-- The device and what its warranty covers are then saved automatically
-- The same receipt cannot be saved twice in one account
-
 **Warranties**
-- End dates and days left are worked out from the purchase date
+- See the end date and days left for each device
 - Each device is shown as Active, In repair or Out of date
 - Warranties with 30 days or less left are marked as expiring soon
 
@@ -31,21 +36,23 @@ It is built with plain HTML, CSS and JavaScript, with no frameworks and nothing 
 - A count of active, in repair and out of date devices
 - A timeline of how much coverage is left
 
-**Messages**
-- Gadget owners can message the store that sold them a gadget, from Notifications or the device's details
-- Owners can request an appointment for a repair, replacement, cleaning or check-up
-- Stores reply, and accept or decline appointments. Either side can cancel an accepted one.
-- New messages are marked on the Notifications and Messages buttons
-
 **Notifications**
-- Lists warranties that end soon, and ones that ended in the last 30 days
+- Message the store that sold you a gadget
+- Request an appointment for a repair, replacement, cleaning or check-up
+- See which warranties end soon, ended in the last 30 days, or end next
 
-**Account**
-- Sign up as a gadget owner or a store, and log in with an email and password
+**Profile**
 - Add a profile picture, or use your initials
 - Change your name and password
 
-**Design**
+### For stores
+
+- Make and print receipts with a QR code and number
+- Open and print past receipts again
+- Reply to customers, and accept or decline their appointments
+
+### For everyone
+
 - Dark and light mode
 - Works on laptops, tablets and phones
 
@@ -64,6 +71,8 @@ You need a browser and a simple local server. With Visual Studio Code:
 4. Right-click `Introduction.html` and choose **Open with Live Server**.
 5. Select **Get started**, then create an account.
 
+To try everything, create a store account and a gadget owner account in the same browser, with different emails. Make a receipt as the store, then log in as the owner and add it.
+
 ## How data is saved
 
 | Data | Where it is saved |
@@ -73,9 +82,9 @@ You need a browser and a simple local server. With Visual Studio Code:
 
 Passwords are hashed before they are saved. Clearing the browser's site data deletes everything, and accounts do not carry over to other browsers or devices.
 
-The code that saves accounts, devices and receipts is in `javascript/storage.js`, so it can move to an online database later.
+The code that saves accounts, devices, receipts and messages is in `javascript/storage.js`, so it can move to an online database later.
 
-A QR code holds the device's details, so it can be scanned in any browser. A receipt number and the store's messages only work in the browser where the store made the receipt, until there is an online database.
+A QR code holds the device's details, so it can be scanned in any browser. Receipt numbers and messages only work when the store and the owner use the same browser, until there is an online database.
 
 Browsers only allow the camera on `localhost` and on `https` pages.
 
@@ -92,7 +101,7 @@ WarrantEase/
 ├── profile.html           Profile
 ├── store.html             Receipts and messages, for stores
 ├── css/                   Styles (theme.css is shared, phone.css is for phones and tablets)
-├── javascript/            Page logic, saving, warranty dates and receipt codes
+├── javascript/            Page logic, saving, warranty dates, receipt codes and chat
 │   └── library/           QR code libraries
 └── photos/                Logo, icons and images
 ```
