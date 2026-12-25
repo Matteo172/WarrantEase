@@ -1,9 +1,15 @@
 // Add this in the <head> (after storage.js) of every page that needs an account.
 // It sends people who are not logged in to the login page.
+// Store pages have <html data-account="store">. Stores and gadget owners cannot open each other's pages.
 
 function requireLogin() {
-    if (!getCurrentUser()) {
+    const user = getCurrentUser();
+    const pageAccount = document.documentElement.dataset.account || 'consumer';
+
+    if (!user) {
         window.location.replace('login.html');
+    } else if (user.accountType !== pageAccount) {
+        window.location.replace(getStartPage());
     }
 }
 

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-account="store">
+
+    <head>
+        
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>WarrantEase | Store receipts</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./css/device.css"/>
+        <link rel="stylesheet" href="./css/theme.css"/>
+        <link rel="stylesheet" href="./css/store.css"/>
+        <link rel="icon" href="./photos/logo.png">
+        <script src="./javascript/storage.js"></script>
+        <script src="./javascript/requireLogin.js"></script>
+        <script src="./javascript/darkmode.js"></script>
+
+    </head>
+
+    <body>
+
+        <header id="store-bar">
+            <img src="./photos/logo.png" alt="WarrantEase">
+            <span id="bar-store"></span>
+
+            <button class="dark-mode" type="button" role="switch" aria-checked="true">
+                <span>Dark mode</span>
+                <span class="switch"></span>
+            </button>
+            <button class="log-out" type="button">Log out</button>
+        </header>
+
+
+        <main id="store-page">
+
+            <section id="receipt-form-box">
+
+                <h1>New receipt</h1>
+                <p id="receipt-hint">Fill in what you sold. The customer scans the code to save it in WarrantEase.</p>
+
+                <form id="device-form" novalidate>
+
+                <div class="field wide">
+                    <label for="device-name">Device name</label>
+                    <input type="text" id="device-name" name="name" maxlength="60" autocomplete="off" aria-describedby="name-error">
+                    <p class="field-error" id="name-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-category">Category</label>
+                    <select id="device-category" name="category" aria-describedby="category-error">
+                        <option value="">Choose one</option>
+                        <option>Laptop</option>
+                        <option>Cellphone</option>
+                        <option>Tablet</option>
+                        <option>Computer parts</option>
+                        <option>Audio</option>
+                        <option>Wearable</option>
+                        <option>Gaming</option>
+                        <option>Other</option>
+                    </select>
+                    <p class="field-error" id="category-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-model">Brand or model (optional)</label>
+                    <input type="text" id="device-model" name="model" maxlength="60" autocomplete="off">
+                </div>
+
+                <div class="field wide">
+                    <label for="device-serial">Serial number (optional)</label>
+                    <input type="text" id="device-serial" name="serialNumber" maxlength="40" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label for="device-date">Purchase date</label>
+                    <input type="date" id="device-date" name="purchaseDate" aria-describedby="purchaseDate-error">
+                    <p class="field-error" id="purchaseDate-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="device-months">Warranty length in months</label>
+                    <input type="number" id="device-months" name="warrantyMonths" min="1" max="120" step="1" aria-describedby="warrantyMonths-error">
+                    <p class="field-error" id="warrantyMonths-error"></p>
+                </div>
+
+                <fieldset class="field wide" aria-describedby="services-error">
+                    <legend>What does the warranty cover?</legend>
+                    <div id="service-options">
+                        <label><input type="checkbox" name="services" value="repair"> Repair</label>
+                        <label><input type="checkbox" name="services" value="replacement"> Replacement</label>
+                        <label><input type="checkbox" name="services" value="cleaning"> Cleaning</label>
+                    </div>
+                    <p class="field-error" id="services-error"></p>
+                </fieldset>
+
+                <p class="field-error wide" id="form-error" role="alert"></p>
+
+                <button id="make-receipt" class="wide" type="submit">Make receipt</button>
+
+                </form>
+
+            </section>
+
+
+            <aside id="paper-box">
+
+                <div id="paper">
+                    <p id="paper-store"></p>
+                    <p id="paper-title">Warranty receipt</p>
+                    <h2 id="paper-device"></h2>
+                    <dl id="paper-rows"></dl>
+
+                    <div id="paper-codes">
+                        <div id="paper-qr"></div>
+                        <p id="paper-number"></p>
+                        <p id="paper-help"></p>
+                    </div>
+                </div>
+
+                <button id="print-receipt" type="button" hidden>Print receipt</button>
+                <p id="store-message" role="status"></p>
+
+            </aside>
+
+
+            <section id="past-box">
+                <h2>Past receipts</h2>
+                <p id="no-receipts">Receipts you make will show here.</p>
+                <ul id="past-receipts"></ul>
+            </section>
+
+        </main>
+
+
+        <script src="./javascript/warranty.js"></script>
+        <script src="./javascript/deviceParts.js"></script>
+        <script src="./javascript/deviceForm.js"></script>
+        <script src="./javascript/library/qrcode.js"></script>
+        <script src="./javascript/receiptCode.js"></script>
+        <script src="./javascript/store.js"></script>
+
+    </body>
+
+</html>

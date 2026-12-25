@@ -34,6 +34,16 @@
 
                 <span id="signup-word">Create an Account</span>
 
+                <div id="account-type" role="radiogroup" aria-label="Account type">
+                    <label><input type="radio" name="accountType" value="consumer" checked><span>Gadget owner</span></label>
+                    <label><input type="radio" name="accountType" value="store"><span>Store</span></label>
+                </div>
+
+                <div id="store-name" hidden>
+                    <label id="storeNameWord" for="storeName">Store Name</label> 
+                    <input type="text" id="storeName" name="storeName" autocomplete="organization" maxlength="60" placeholder="Gadget Store" required> 
+                </div>
+
                 <div id="user-container">
 
                     <div id="first-name">
