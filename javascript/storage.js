@@ -36,8 +36,9 @@ async function hashPassword(password, salt) {
 
 /* Accounts */
 
-// Creates the account and logs the user in
-async function signUp({ firstName, lastName, email, password }) {
+// Creates the account and logs the user in.
+// Gadget owners have a first and last name. Stores have a storeName instead.
+async function signUp({ accountType = 'consumer', firstName = '', lastName = '', storeName = '', email, password }) {
     const cleanEmail = email.trim().toLowerCase();
     const salt = bytesToText(crypto.getRandomValues(new Uint8Array(16)));
     const passwordHash = await hashPassword(password, salt);
@@ -49,9 +50,10 @@ async function signUp({ firstName, lastName, email, password }) {
 
     const account = {
         id: crypto.randomUUID(),
-        accountType: 'consumer', // repair shop accounts come later
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
+        accountType: accountType,
+        ...(accountType === 'store'
+            ? { storeName: storeName.trim() }
+            : { firstName: firstName.trim(), lastName: lastName.trim() }),
         email: cleanEmail,
         salt: salt,
         passwordHash: passwordHash
@@ -145,6 +147,11 @@ function getCurrentUser() {
     return user;
 }
 
+// The first page after logging in
+function getStartPage() {
+    return getCurrentUser().accountType === 'store' ? 'store.html' : 'mainMenu.html';
+}
+
 
 /* Devices */
 
@@ -227,6 +234,47 @@ async function deleteDevice(id) {
     findOwnDevice(readAllDevices(), id);
     await deleteReceipt(id);
     saveAllDevices(readAllDevices().filter((device) => device.id !== id));
+}
+
+
+/* Store receipts: made by a store when it sells a device */
+
+const STORE_RECEIPTS_KEY = 'warrantease-store-receipts';
+
+function readStoreReceipts() {
+    return JSON.parse(localStorage.getItem(STORE_RECEIPTS_KEY)) || [];
+}
+
+// Returns only the logged in store's receipts, newest first
+async function getStoreReceipts() {
+    const store = getCurrentUser();
+    return readStoreReceipts().filter((receipt) => receipt.storeId === store.id).reverse();
+}
+
+// An 8 digit code that no other receipt has
+function makeReceiptCode(receipts) {
+    let code;
+
+    do {
+        const number = crypto.getRandomValues(new Uint32Array(1))[0] % 100000000;
+        code = String(number).padStart(8, '0');
+    } while (receipts.some((receipt) => receipt.code === code));
+
+    return code;
+}
+
+async function addStoreReceipt(details) {
+    const store = getCurrentUser();
+    const receipts = readStoreReceipts();
+    const receipt = {
+        ...details,
+        code: makeReceiptCode(receipts),
+        storeId: store.id,
+        store: store.storeName
+    };
+
+    localStorage.setItem(STORE_RECEIPTS_KEY, JSON.stringify([...receipts, receipt]));
+    return receipt;
 }
 
 

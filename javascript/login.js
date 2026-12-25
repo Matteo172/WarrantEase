@@ -5,7 +5,7 @@ const signinButton = document.querySelector('#signin');
 
 // Already logged in: go straight to the main menu
 if (getCurrentUser()) {
-    window.location.replace('mainMenu.html');
+    window.location.replace(getStartPage());
 }
 
 loginForm.addEventListener('submit', async (e) => {
@@ -31,7 +31,7 @@ loginForm.addEventListener('submit', async (e) => {
 
     try {
         await logIn(emailInput.value, passwordInput.value);
-        window.location.replace('mainMenu.html');
+        window.location.replace(getStartPage());
     } catch (error) {
         showMessage(error.message, passwordInput);
         signinButton.disabled = false;

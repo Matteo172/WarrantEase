@@ -81,7 +81,7 @@ main{
     flex-direction: column;
     align-items: center;
     width: 33vw;
-    padding: 5vh;
+    padding: 2vh 5vh 5vh;
     font-family: "Roboto Slab", serif;
     font-size: 7vh;
     color: white;
@@ -510,6 +510,94 @@ button:disabled{
 }
 
 /* Phones and tablets: one column, with the photo as a banner on top */
+/* Account type: gadget owner or store */
+#account-type{
+    display: flex;
+    position: relative;
+    bottom: 1.5vh;
+    box-sizing: border-box;
+    width: calc(28vw + 4vh); /* as wide as the fields under it */
+    margin-right: calc(1.9vw - 4vh);
+    padding: 0.5vh;
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.2vh;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+#account-type label{
+    position: relative;
+    flex: 1;
+}
+
+/* The real radio button is invisible and covers its half */
+#account-type input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#account-type span{
+    display: block;
+    padding: 0.9vh 0;
+    border-radius: 0.8vh;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 1.8vh;
+    text-align: center;
+    transition: background-color 0.15s ease;
+}
+
+#account-type input:checked + span{
+    background-color: rgb(62, 82, 99);
+    color: white;
+}
+
+#account-type input:focus-visible + span{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+#store-name{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    top: -0.7vh;
+    gap: 0.5vh;
+    width: 29.9vw;
+}
+
+#storeNameWord{
+    font-size: 1.6vh;
+    color: rgba(255, 255, 255, 0.74);
+}
+
+#storeName{
+    border-radius: 1vh;
+    width: 28vw;
+    height: 1vh;
+    font-size: 2vh;
+    padding: 2vh;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+#storeName:focus{
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+#store-name[hidden],
+#user-container[hidden]{
+    display: none;
+}
+
+
 @media (max-width: 1200px){
 
     body{
@@ -674,5 +762,33 @@ button:disabled{
 
     #login-button{
         min-height: 44px;
+    }
+
+    #account-type{
+        width: 100%;
+        margin-right: 0;
+        padding: 4px;
+        border-radius: 14px;
+    }
+
+    #signup-container #account-type label{
+        position: relative;
+        margin: 0;
+    }
+
+    #signup-container #account-type input{
+        position: absolute;
+        height: 100%;
+    }
+
+    #account-type span{
+        padding: 12px 0;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    #store-name{
+        gap: 8px;
+        width: 100%;
     }
 }
