@@ -1,0 +1,436 @@
+/* Chats between gadget owners and stores, used on the Notifications and store pages.
+   The popup, its buttons and the badges come from device.css and theme.css. */
+
+#no-chats{
+    margin: 0;
+    color: rgba(216, 216, 216, 0.85);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#no-chats[hidden]{
+    display: none;
+}
+
+#chat-list{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* One chat in the list */
+
+.chat-row,
+.popup button.chat-row,
+.popup button.chat-row:hover,
+.light-mode .popup button.chat-row:not(:hover){
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 14px 16px;
+    border: 0.5px solid rgba(148, 148, 148, 0.3);
+    border-radius: 2vh;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.chat-row:hover,
+.popup button.chat-row:hover{
+    background-color: rgba(139, 164, 184, 0.18);
+}
+
+.chat-row > span{
+    grid-column: 1;
+}
+
+.chat-name{
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.chat-gadget,
+.chat-time{
+    color: rgba(216, 216, 216, 0.8);
+    font-size: 13px;
+}
+
+.chat-row > .chat-preview{
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chat-row.unread .chat-name,
+.chat-row.unread .chat-preview{
+    font-weight: 700;
+}
+
+.chat-row > .chat-end{
+    display: flex;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.chat-unread{
+    box-sizing: border-box;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background-color: rgb(240, 205, 140);
+    color: rgb(50, 35, 0);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+
+.chat-unread[hidden]{
+    display: none;
+}
+
+
+/* The chat popup */
+
+#chat-dialog{
+    width: min(560px, 94vw);
+    height: min(700px, 92vh);
+    padding: 0;
+    overflow: hidden;
+}
+
+#chat-dialog[open]{
+    display: flex;
+    flex-direction: column;
+}
+
+#chat-header,
+#inbox-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#chat-header{
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(148, 148, 148, 0.25);
+}
+
+#chat-title,
+#inbox-title{
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+#chat-about{
+    margin: 2px 0 0;
+    color: rgba(216, 216, 216, 0.8);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#chat-scroll{
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+#chat-dialog #chat-scroll:focus-visible{
+    outline-offset: -2px;
+}
+
+#chat-empty{
+    max-width: 32ch;
+    margin: 18% auto 0;
+    color: rgba(216, 216, 216, 0.85);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#chat-empty[hidden]{
+    display: none;
+}
+
+#chat-log{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.message{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.message.own{
+    align-items: flex-end;
+}
+
+.bubble{
+    max-width: 82%;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background-color: rgb(52, 56, 60);
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.own .bubble{
+    border-radius: 16px 16px 4px 16px;
+    background-color: rgb(75, 95, 112);
+    color: white;
+}
+
+.message-time{
+    color: rgba(216, 216, 216, 0.75);
+    font-size: 12px;
+}
+
+
+/* An appointment, with its day like a calendar page */
+
+.appointment{
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 14px;
+    box-sizing: border-box;
+    width: min(100%, 340px);
+    padding: 14px;
+    border: 1px solid rgba(139, 164, 184, 0.5);
+    border-radius: 16px;
+}
+
+.appointment-day{
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: white;
+    color: rgb(28, 38, 46);
+    text-align: center;
+}
+
+.appointment-day span{
+    padding: 3px 0;
+    background-color: rgb(75, 95, 112);
+    color: white;
+    font-size: 12px;
+}
+
+.appointment-day strong{
+    padding: 4px 0 6px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.appointment-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.appointment-text strong{
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.appointment-text .badge{
+    margin-top: 4px;
+}
+
+.appointment-buttons{
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+
+/* Writing a message, or asking for an appointment */
+
+#chat-form,
+#appointment-form{
+    padding: 14px 20px 18px;
+    border-top: 1px solid rgba(148, 148, 148, 0.25);
+}
+
+#chat-form{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+#appointment-form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+}
+
+#chat-form[hidden],
+#appointment-form[hidden]{
+    display: none;
+}
+
+#chat-input{
+    box-sizing: border-box;
+    width: 100%;
+    resize: none;
+}
+
+#chat-form .popup-buttons{
+    margin-top: 4px;
+}
+
+#open-appointment{
+    margin-right: auto;
+}
+
+.popup button[hidden]{
+    display: none;
+}
+
+
+/* The store's list of chats */
+
+#open-inbox{
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#open-inbox:hover{
+    background-color: rgba(139, 164, 184, 0.18);
+}
+
+#open-inbox:focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+#open-inbox svg{
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+#inbox-dialog{
+    width: min(520px, 94vw);
+}
+
+#inbox-header{
+    margin-bottom: 18px;
+}
+
+#inbox-dialog li + li{
+    margin-top: 10px;
+}
+
+
+/* Light mode */
+
+.light-mode #no-chats,
+.light-mode .chat-gadget,
+.light-mode .chat-time,
+.light-mode #chat-about,
+.light-mode #chat-empty,
+.light-mode .message-time{
+    color: rgb(80, 95, 107);
+}
+
+.light-mode .chat-row,
+.light-mode .popup button.chat-row:not(:hover){
+    border-color: rgba(60, 78, 94, 0.2);
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.light-mode .popup button.chat-row:hover{
+    color: inherit;
+}
+
+.light-mode .bubble{
+    background-color: rgb(226, 232, 237);
+}
+
+.light-mode .appointment-day{
+    box-shadow: 0 0 0 1px rgba(60, 78, 94, 0.25);
+}
+
+.light-mode .own .bubble{
+    background-color: rgb(75, 95, 112);
+}
+
+
+/* Phones */
+
+@media (max-width: 600px){
+
+    #chat-dialog{
+        height: 92vh;
+        height: 92dvh;
+    }
+
+    #chat-header,
+    #chat-form,
+    #appointment-form{
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    #chat-scroll{
+        padding: 16px;
+    }
+
+    #store-bar button{
+        padding: 0 8px;
+    }
+
+    /* The icon is enough here. The word is still read by screen readers. */
+    #open-inbox .inbox-word{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}

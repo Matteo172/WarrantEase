@@ -359,3 +359,19 @@
 .light-mode .expiring-row.ended .countdown{
     color: rgb(160, 35, 35);
 }
+
+
+/* New messages: a dot on the laptop sidebar's Notifications icon.
+   Phones and tablets have a number instead. */
+
+@media (min-width: 1201px){
+
+    #notification.has-messages{
+        background-image: radial-gradient(circle at 76% 24%, rgb(240, 205, 140) 4px, transparent 5px);
+    }
+
+    /* The icons are inverted in light mode, so this shows as dark amber */
+    .light-mode #notification.has-messages{
+        background-image: radial-gradient(circle at 76% 24%, rgb(75, 155, 235) 4px, transparent 5px);
+    }
+}

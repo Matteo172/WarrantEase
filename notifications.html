@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="./css/device.css"/>
         <link rel="stylesheet" href="./css/theme.css"/>
         <link rel="stylesheet" href="./css/notifications.css"/>
+        <link rel="stylesheet" href="./css/chat.css"/>
         <link rel="stylesheet" href="./css/phone.css"/>
         <link rel="icon" href="./photos/logo.png">
         <script src="./javascript/storage.js"></script>
@@ -112,6 +113,12 @@
 
             <h1>Notifications</h1>
 
+            <section id="messages-box">
+                <h2>Messages</h2>
+                <p id="no-chats" hidden>Save a gadget with its receipt code, and you can message the store that sold it here.</p>
+                <ul id="chat-list"></ul>
+            </section>
+
             <div id="all-clear" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6a1 1 0 0 1 1-1c2 0 4.500-1.200 7-3 2.500 1.800 5 3 7 3a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
                 <h2>No warranties ending soon</h2>
@@ -131,12 +138,67 @@
         </main>
 
 
+        <dialog id="chat-dialog" class="popup" aria-labelledby="chat-title">
+
+            <header id="chat-header">
+                <div>
+                    <h2 id="chat-title"></h2>
+                    <p id="chat-about"></p>
+                </div>
+                <button id="close-chat" class="plain-button" type="button">Close</button>
+            </header>
+
+            <div id="chat-scroll" tabindex="0" role="region" aria-label="Messages">
+                <p id="chat-empty">Ask about your warranty, a repair or how to use your gadget.</p>
+                <ol id="chat-log" role="log"></ol>
+            </div>
+
+            <form id="chat-form">
+                <p class="field-error" id="chat-error" role="alert"></p>
+                <label for="chat-input">Message</label>
+                <textarea id="chat-input" rows="2" maxlength="1000"></textarea>
+                <div class="popup-buttons">
+                    <button id="open-appointment" class="plain-button" type="button">Request appointment</button>
+                    <button type="submit">Send</button>
+                </div>
+            </form>
+
+            <form id="appointment-form" novalidate hidden>
+                <div class="field">
+                    <label for="appointment-date">Date</label>
+                    <input type="date" id="appointment-date" name="date" aria-describedby="appointment-error">
+                </div>
+                <div class="field">
+                    <label for="appointment-time">Time</label>
+                    <input type="time" id="appointment-time" name="time" aria-describedby="appointment-error">
+                </div>
+                <div class="field wide">
+                    <label for="appointment-reason">What is it for?</label>
+                    <select id="appointment-reason" name="reason">
+                        <option>Repair</option>
+                        <option>Replacement</option>
+                        <option>Cleaning</option>
+                        <option>Check-up</option>
+                    </select>
+                </div>
+                <p class="field-error wide" id="appointment-error" role="alert"></p>
+                <div class="popup-buttons wide">
+                    <button id="close-appointment" class="plain-button" type="button">Back</button>
+                    <button type="submit">Send request</button>
+                </div>
+            </form>
+
+        </dialog>
+
+
         <script src="./javascript/MainMenu.js"></script>
         <script src="./javascript/accountIcon.js"></script>
         <script src="./javascript/warranty.js"></script>
         <script src="./javascript/deviceParts.js"></script>
         <script src="./javascript/notificationCount.js"></script>
         <script src="./javascript/searchBar.js"></script>
+        <script src="./javascript/receiptCode.js"></script>
+        <script src="./javascript/chat.js"></script>
         <script src="./javascript/notifications.js"></script>
 
 

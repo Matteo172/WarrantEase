@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="./css/device.css"/>
         <link rel="stylesheet" href="./css/theme.css"/>
         <link rel="stylesheet" href="./css/store.css"/>
+        <link rel="stylesheet" href="./css/chat.css"/>
         <link rel="icon" href="./photos/logo.png">
         <script src="./javascript/storage.js"></script>
         <script src="./javascript/requireLogin.js"></script>
@@ -27,6 +28,11 @@
             <img src="./photos/logo.png" alt="WarrantEase">
             <span id="bar-store"></span>
 
+            <button id="open-inbox" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+                <span class="inbox-word">Messages</span>
+                <span id="inbox-count" class="chat-unread" hidden></span>
+            </button>
             <button class="dark-mode" type="button" role="switch" aria-checked="true">
                 <span>Dark mode</span>
                 <span class="switch"></span>
@@ -137,11 +143,49 @@
         </main>
 
 
+        <dialog id="inbox-dialog" class="popup" aria-labelledby="inbox-title">
+            <header id="inbox-header">
+                <h2 id="inbox-title">Messages</h2>
+                <button id="close-inbox" class="plain-button" type="button">Close</button>
+            </header>
+            <p id="no-chats" hidden>Customers can message you after they save a gadget from your receipt.</p>
+            <ul id="chat-list"></ul>
+        </dialog>
+
+
+        <dialog id="chat-dialog" class="popup" aria-labelledby="chat-title">
+
+            <header id="chat-header">
+                <div>
+                    <h2 id="chat-title"></h2>
+                    <p id="chat-about"></p>
+                </div>
+                <button id="close-chat" class="plain-button" type="button">Close</button>
+            </header>
+
+            <div id="chat-scroll" tabindex="0" role="region" aria-label="Messages">
+                <p id="chat-empty">Ask about your warranty, a repair or how to use your gadget.</p>
+                <ol id="chat-log" role="log"></ol>
+            </div>
+
+            <form id="chat-form">
+                <p class="field-error" id="chat-error" role="alert"></p>
+                <label for="chat-input">Message</label>
+                <textarea id="chat-input" rows="2" maxlength="1000"></textarea>
+                <div class="popup-buttons">
+                    <button type="submit">Send</button>
+                </div>
+            </form>
+
+        </dialog>
+
+
         <script src="./javascript/warranty.js"></script>
         <script src="./javascript/deviceParts.js"></script>
         <script src="./javascript/deviceForm.js"></script>
         <script src="./javascript/library/qrcode.js"></script>
         <script src="./javascript/receiptCode.js"></script>
+        <script src="./javascript/chat.js"></script>
         <script src="./javascript/store.js"></script>
 
     </body>

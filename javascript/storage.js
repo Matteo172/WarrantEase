@@ -295,6 +295,125 @@ async function addDeviceFromReceipt({ code, storeId, ...details }, photo) {
 }
 
 
+/* Chats: one for each gadget, between its owner and the store that sold it */
+
+const CHATS_KEY = 'warrantease-chats';
+
+function readChats() {
+    return JSON.parse(localStorage.getItem(CHATS_KEY)) || [];
+}
+
+// Returns the logged in user's chats, newest first
+async function getChats() {
+    const user = getCurrentUser();
+    return readChats()
+        .filter((chat) => chat.ownerId === user.id || chat.storeId === user.id)
+        .sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+// Empty chats for the owner's gadgets that have a store but no messages yet.
+// They are only saved when the first message is sent.
+async function getNewChats() {
+    const user = getCurrentUser();
+    const chats = readChats();
+    const newChats = [];
+
+    for (const device of await getDevices()) {
+        const receipt = device.receiptCode && await findStoreReceipt(device.receiptCode);
+        const id = `${user.id}-${device.receiptCode}`;
+
+        if (receipt && !chats.some((chat) => chat.id === id)) {
+            newChats.push({
+                id: id,
+                receiptCode: receipt.code,
+                gadget: receipt.name,
+                storeId: receipt.storeId,
+                storeName: receipt.store,
+                ownerId: user.id,
+                ownerName: `${user.firstName} ${user.lastName}`,
+                messages: [],
+                unread: { owner: 0, store: 0 } // new messages each side has not opened
+            });
+        }
+    }
+
+    return newChats;
+}
+
+// Which side of the chat the logged in user is on: "owner" or "store"
+function getChatSide(chat) {
+    return getCurrentUser().id === chat.storeId ? 'store' : 'owner';
+}
+
+// Makes one change to a chat, and marks it as new for the other side
+function changeChat(chat, change) {
+    const user = getCurrentUser();
+    const chats = readChats();
+    let saved = chats.find((other) => other.id === chat.id);
+
+    if (!user || ![chat.ownerId, chat.storeId].includes(user.id)) {
+        throw new Error('Log in again to use this chat.');
+    }
+
+    if (!saved) {
+        saved = structuredClone(chat);
+        chats.push(saved);
+    }
+
+    change(saved);
+    saved.unread[getChatSide(saved) === 'store' ? 'owner' : 'store'] += 1;
+    saved.updatedAt = Date.now();
+    localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
+    return saved;
+}
+
+function addMessage(chat, content) {
+    chat.messages.push({
+        id: crypto.randomUUID(),
+        from: getChatSide(chat),
+        sentAt: Date.now(),
+        ...content
+    });
+}
+
+async function sendMessage(chat, text) {
+    return changeChat(chat, (saved) => addMessage(saved, { text: text }));
+}
+
+// appointment has a date ("2026-01-15"), a time ("14:30") and a reason
+async function requestAppointment(chat, { date, time, reason }) {
+    return changeChat(chat, (saved) => {
+        addMessage(saved, { appointment: { date, time, reason, status: 'requested' } });
+    });
+}
+
+// The store accepts or declines a request. Either side can cancel an accepted one.
+async function answerAppointment(chat, messageId, status) {
+    return changeChat(chat, (saved) => {
+        const { appointment } = saved.messages.find((message) => message.id === messageId);
+        const isStore = getChatSide(saved) === 'store';
+        const allowed = appointment.status === 'requested'
+            ? (isStore ? ['accepted', 'declined'] : ['cancelled'])
+            : (appointment.status === 'accepted' ? ['cancelled'] : []);
+
+        if (!allowed.includes(status)) {
+            throw new Error('This appointment was already changed.');
+        }
+        appointment.status = status;
+    });
+}
+
+async function markChatRead(chat) {
+    const chats = readChats();
+    const saved = chats.find((other) => other.id === chat.id);
+
+    if (saved && saved.unread[getChatSide(saved)] > 0) {
+        saved.unread[getChatSide(saved)] = 0;
+        localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
+    }
+}
+
+
 /* Receipt photos */
 
 // Photos are too big for localStorage, so they go in IndexedDB,
