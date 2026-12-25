@@ -7,6 +7,7 @@ const repairSwitch = document.querySelector('#repair-switch');
 const favoriteSwitch = document.querySelector('#favorite-switch');
 const detailsError = document.querySelector('#details-error');
 const detailsSaved = document.querySelector('#details-saved');
+const messageStore = document.querySelector('#message-store');
 const deleteDialog = document.querySelector('#delete-dialog');
 const deleteError = document.querySelector('#delete-error');
 
@@ -37,9 +38,18 @@ async function openDetails(device) {
     saveMessage.textContent = '';
     detailsReceipt.replaceChildren();
     fillDetails();
+    messageStore.hidden = true;
     detailsDialog.showModal();
 
     try {
+        // Only gadgets saved from a store's receipt have a store to message
+        const storeReceipt = device.receiptCode && await findStoreReceipt(device.receiptCode);
+
+        if (storeReceipt && openedDevice.id === device.id) {
+            messageStore.textContent = `Message ${storeReceipt.store}`;
+            messageStore.hidden = false;
+        }
+
         const receipt = await getReceipt(device.id);
 
         // Stops if another device was opened while the photo was loading
@@ -79,6 +89,10 @@ repairSwitch.addEventListener('click', () => {
 
 favoriteSwitch.addEventListener('click', () => {
     saveSwitch((device) => setFavorite(device.id, !device.favorite));
+});
+
+messageStore.addEventListener('click', () => {
+    window.location.href = `notifications.html?chat=${openedDevice.receiptCode}`;
 });
 
 document.querySelector('#close-details').addEventListener('click', () => {

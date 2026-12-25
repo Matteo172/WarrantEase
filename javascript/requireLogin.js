@@ -18,6 +18,13 @@ requireLogin();
 // Checks again when the page is opened with the browser's Back button
 window.addEventListener('pageshow', requireLogin);
 
+// Reloads when another tab logs in or out, so this tab never acts as the wrong account
+window.addEventListener('storage', (e) => {
+    if (e.key === SESSION_KEY) {
+        window.location.reload();
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.log-out').addEventListener('click', () => {
         logOut();

@@ -111,6 +111,26 @@ deviceForm.addEventListener('submit', async (e) => {
 });
 
 
+/* Messages from customers. The chat itself is in chat.js. */
+
+const inboxDialog = document.querySelector('#inbox-dialog');
+
+async function showChats() {
+    const chats = await getChats();
+    const unread = chats.reduce((total, chat) => total + chat.unread.store, 0);
+    const count = document.querySelector('#inbox-count');
+
+    document.querySelector('#chat-list').replaceChildren(...chats.map(makeChatRow));
+    document.querySelector('#no-chats').hidden = chats.length > 0;
+    count.textContent = unread;
+    count.setAttribute('aria-label', `${unread} new`);
+    count.hidden = unread === 0;
+}
+
+document.querySelector('#open-inbox').addEventListener('click', () => inboxDialog.showModal());
+document.querySelector('#close-inbox').addEventListener('click', () => inboxDialog.close());
+
+
 /* Start the page */
 
 const storeUser = getCurrentUser();
@@ -121,4 +141,5 @@ if (storeUser && storeUser.accountType === 'store') {
     clearForm();
     showPaper(readForm());
     showPastReceipts();
+    showChats();
 }

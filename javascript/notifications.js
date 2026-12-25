@@ -1,4 +1,4 @@
-// Lists the warranties that end soon, and the ones that ended recently.
+// Lists messages with stores, the warranties that end soon, and the ones that ended recently.
 
 const DAYS_TO_KEEP = 30; // how long an ended warranty stays in the list
 
@@ -21,6 +21,29 @@ async function showNotifications() {
     document.querySelector('#all-clear').hidden = ending.length + ended.length > 0;
 }
 
-if (getCurrentUser()) {
+// Chats with messages come first, then gadgets the owner can start a chat about
+async function showChats() {
+    const chats = [...await getChats(), ...await getNewChats()];
+
+    document.querySelector('#chat-list').replaceChildren(...chats.map(makeChatRow));
+    document.querySelector('#no-chats').hidden = chats.length > 0;
+    showNotificationCount();
+    return chats;
+}
+
+// The device details popup opens this page with ?chat=receiptnumber
+async function startPage() {
     showNotifications();
+
+    const code = new URLSearchParams(window.location.search).get('chat');
+    const chat = (await showChats()).find((chat) => chat.receiptCode === code);
+
+    if (chat) {
+        openChat(chat);
+    }
+    window.history.replaceState(null, '', window.location.pathname);
+}
+
+if (getCurrentUser()) {
+    startPage();
 }
