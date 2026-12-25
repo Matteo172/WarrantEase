@@ -163,6 +163,11 @@
 
                 <h2 id="dialog-title">Add device</h2>
 
+                <div id="code-offer" class="wide">
+                    <p>Does your receipt have a WarrantEase code? Use it to skip this form.</p>
+                    <button id="use-code" type="button">Use receipt code</button>
+                </div>
+
                 <div class="field wide">
                     <label for="device-name">Device name</label>
                     <input type="text" id="device-name" name="name" maxlength="80" aria-describedby="name-error">
@@ -251,12 +256,48 @@
         </dialog>
 
 
+        <dialog id="code-dialog" class="popup" aria-labelledby="code-title">
+
+            <h2 id="code-title">Add from receipt</h2>
+            <p id="code-hint">Scan the QR code on your receipt, or type the number under it. The device is saved right away.</p>
+
+            <div id="scanner">
+                <video id="scanner-video" playsinline muted hidden></video>
+
+                <div id="scanner-start">
+                    <button id="open-camera" type="button">Scan with camera</button>
+                    <button id="choose-qr" class="plain-button" type="button">Upload a photo</button>
+                    <input type="file" id="qr-input" accept="image/*" aria-label="Photo of the receipt" hidden>
+                </div>
+            </div>
+
+            <p class="field-error" id="scan-error" role="alert"></p>
+
+            <form id="code-form" class="field" novalidate>
+                <label for="receipt-code">Receipt number</label>
+                <div id="code-row">
+                    <input type="text" id="receipt-code" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-describedby="code-error">
+                    <button id="save-code" type="submit">Save device</button>
+                </div>
+                <p class="field-error" id="code-error" role="alert"></p>
+            </form>
+
+            <div class="popup-buttons">
+                <button id="fill-form" class="plain-button" type="button">Use the form</button>
+                <button id="cancel-code" class="plain-button" type="button">Cancel</button>
+            </div>
+
+        </dialog>
+
+
         <dialog id="details-dialog" class="popup" aria-labelledby="details-title">
 
             <div class="device-heading">
                 <h2 id="details-title" class="device-name"></h2>
                 <div id="details-badges"></div>
             </div>
+
+            <p id="details-saved" role="status"></p>
 
             <dl id="details-list" class="device-details"></dl>
 
@@ -305,8 +346,11 @@
         <script src="./javascript/notificationCount.js"></script>
         <script src="./javascript/photos.js"></script>
         <script src="./javascript/deviceForm.js"></script>
+        <script src="./javascript/library/jsQR.js"></script>
+        <script src="./javascript/receiptCode.js"></script>
         <script src="./javascript/devices.js"></script>
         <script src="./javascript/deviceDetails.js"></script>
+        <script src="./javascript/scanReceipt.js"></script>
 
 
     </body>

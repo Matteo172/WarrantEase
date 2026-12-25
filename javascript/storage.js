@@ -278,6 +278,23 @@ async function addStoreReceipt(details) {
 }
 
 
+// Finds a receipt by its number, or returns undefined.
+// Until Firebase is added, this only finds receipts made in this browser.
+async function findStoreReceipt(code) {
+    return readStoreReceipts().find((receipt) => receipt.code === code);
+}
+
+// Saves the device on a store's receipt for the logged in user.
+// photo is a picture of the receipt from shrinkPhoto(), or null.
+async function addDeviceFromReceipt({ code, storeId, ...details }, photo) {
+    if ((await getDevices()).some((device) => device.receiptCode === code)) {
+        throw new Error('You already saved the device on this receipt.');
+    }
+
+    return addDevice({ ...details, notes: '', receiptCode: code }, photo);
+}
+
+
 /* Receipt photos */
 
 // Photos are too big for localStorage, so they go in IndexedDB,
