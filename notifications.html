@@ -10,7 +10,7 @@
         
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="./css/device.css"/>
         <link rel="stylesheet" href="./css/theme.css"/>
         <link rel="stylesheet" href="./css/notifications.css"/>
@@ -111,29 +111,49 @@
 
         <main id="notifications-page">
 
-            <h1>Notifications</h1>
+            <h1 class="page-title">Notifications</h1>
+            <p id="notification-summary"></p>
 
-            <section id="messages-box">
-                <h2>Messages</h2>
-                <p id="no-chats" hidden>Save a gadget with its receipt code, and you can message the store that sold it here.</p>
-                <ul id="chat-list"></ul>
-            </section>
+            <div id="panels">
 
-            <div id="all-clear" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6a1 1 0 0 1 1-1c2 0 4.500-1.200 7-3 2.500 1.800 5 3 7 3a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                <h2>No warranties ending soon</h2>
-                <p>Devices show here 30 days before their warranty ends, and for 30 days after.</p>
+                <section class="panel" aria-labelledby="messages-title">
+                    <h2 id="messages-title">Messages</h2>
+                    <ul id="chat-list"></ul>
+
+                    <div id="no-chats" class="empty-panel" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.500h5"/></svg>
+                        <h3>Talk to the store that sold your gadget</h3>
+                        <p>Ask a question or book an appointment. Add a gadget with the code on its receipt to start.</p>
+                        <a class="panel-button" href="mainMenuDevice.html?receipt=1">Use receipt code</a>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="warranties-title">
+                    <h2 id="warranties-title">Warranties</h2>
+
+                    <div id="ending-box" hidden>
+                        <h3>Ending soon</h3>
+                        <ul id="ending-list"></ul>
+                    </div>
+
+                    <div id="ended-box" hidden>
+                        <h3>Ended in the last 30 days</h3>
+                        <ul id="ended-list"></ul>
+                    </div>
+
+                    <div id="all-clear" class="empty-panel" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6a1 1 0 0 1 1-1c2 0 4.500-1.200 7-3 2.500 1.800 5 3 7 3a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <h3>No warranties ending soon</h3>
+                        <p>You will see them here 30 days before they end.</p>
+                    </div>
+
+                    <div id="next-box" hidden>
+                        <h3>Next to end</h3>
+                        <ul id="next-list"></ul>
+                    </div>
+                </section>
+
             </div>
-
-            <section id="ending-box" hidden>
-                <h2>Ending soon</h2>
-                <ul id="ending-list"></ul>
-            </section>
-
-            <section id="ended-box" hidden>
-                <h2>Ended in the last 30 days</h2>
-                <ul id="ended-list"></ul>
-            </section>
 
         </main>
 

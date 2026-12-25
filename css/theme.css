@@ -375,3 +375,21 @@
         background-image: radial-gradient(circle at 76% 24%, rgb(75, 155, 235) 4px, transparent 5px);
     }
 }
+
+
+/* Page titles: large and light, in the same font as the welcome on Home */
+
+.page-title{
+    margin: 0;
+    font-family: "Jost", sans-serif;
+    font-size: clamp(48px, 7vh, 68px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+@media (max-width: 1200px){
+    .page-title{
+        font-size: 42px;
+    }
+}

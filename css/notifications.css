@@ -13,26 +13,61 @@
     position: relative;
     left: 5.5vw;
     box-sizing: border-box;
-    width: min(93%, 760px);
+    width: 93%;
     margin-top: 5vh;
     padding-bottom: 4vh;
     color: rgba(255, 255, 255, 0.9);
     font-family: "Roboto Slab", serif;
 }
 
-#notifications-page h1{
-    margin: 0;
-    font-size: 28px;
-    font-weight: 500;
+#notification-summary{
+    min-height: 1.4em;
+    margin: 4px 0 0;
+    color: rgba(216, 216, 216, 0.8);
+    font-size: 14px;
 }
 
-#notifications-page h2{
-    margin: 28px 0 12px;
+#notifications-page a:focus-visible,
+#notifications-page button:focus-visible{
+    outline: 2px solid rgb(139, 164, 184);
+    outline-offset: 2px;
+}
+
+
+/* Two panels, side by side on laptops */
+
+#panels{
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2vh;
+    margin-top: 3vh;
+}
+
+.panel{
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: calc(86vh - 135px); /* fills the screen under the title */
+    padding: 24px;
+    border: 0.5px solid rgba(148, 148, 148, 0.4);
+    border-radius: 3vh;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.panel h2{
+    margin: 0 0 18px;
     font-size: 18px;
     font-weight: 500;
 }
 
-#notifications-page ul{
+.panel h3{
+    margin: 0 0 10px;
+    color: rgba(216, 216, 216, 0.85);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.panel ul{
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -41,18 +76,49 @@
     list-style: none;
 }
 
-#notifications-page a:focus-visible{
-    outline: 2px solid rgb(139, 164, 184);
-    outline-offset: 2px;
+#ending-box,
+#ended-box{
+    margin-bottom: 24px;
 }
 
-#all-clear{
-    padding: 8vh 0;
+/* Warranties with plenty of time left are blue-gray, not a warning color */
+#next-list .expiring-row,
+#next-list .countdown{
+    background-color: rgba(139, 164, 184, 0.14);
+}
+
+#next-list .expiring-row:hover{
+    background-color: rgba(139, 164, 184, 0.26);
+}
+
+#next-list .countdown{
+    color: rgb(185, 205, 221);
+}
+
+
+/* A panel with nothing in it yet */
+
+.empty-panel{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0 32px;
     text-align: center;
 }
 
-#all-clear svg{
-    width: 96px;
+.empty-panel[hidden]{
+    display: none;
+}
+
+#no-chats.empty-panel,
+.light-mode #no-chats.empty-panel{
+    color: inherit;
+}
+
+.empty-panel svg{
+    width: 84px;
     fill: none;
     stroke: rgb(139, 164, 184);
     stroke-width: 0.9;
@@ -60,26 +126,84 @@
     stroke-linejoin: round;
 }
 
-#all-clear h2{
-    margin: 14px 0 6px;
+.panel .empty-panel h3{
+    margin: 16px 0 6px;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 500;
 }
 
-#all-clear p{
-    max-width: 38ch;
-    margin: 0 auto;
+.empty-panel p{
+    max-width: 40ch;
+    margin: 0;
     color: rgba(216, 216, 216, 0.85);
     font-size: 15px;
     line-height: 1.5;
 }
 
+.panel-button{
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 0 22px;
+    border-radius: 2vh;
+    background-color: rgb(75, 95, 112);
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.panel-button:hover{
+    background-color: rgb(95, 120, 141);
+}
+
+
+/* Light mode */
+
 .light-mode #notifications-page{
     color: rgb(38, 50, 60);
 }
 
-.light-mode #all-clear svg{
+.light-mode #notification-summary,
+.light-mode .panel h3,
+.light-mode .empty-panel p{
+    color: rgb(80, 95, 107);
+}
+
+.light-mode .panel .empty-panel h3{
+    color: inherit;
+}
+
+.light-mode .panel{
+    border-color: rgba(60, 78, 94, 0.2);
+    background-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 15px rgba(60, 78, 94, 0.08);
+}
+
+.light-mode .empty-panel svg{
     stroke: rgb(75, 95, 112);
 }
 
-.light-mode #all-clear p{
-    color: rgb(80, 95, 107);
+.light-mode #next-list .countdown{
+    color: rgb(55, 75, 92);
+}
+
+
+/* Phones and tablets: one panel under the other */
+
+@media (max-width: 1200px){
+
+    #panels{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin-top: 20px;
+    }
+
+    .panel{
+        min-height: 0;
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
 }
