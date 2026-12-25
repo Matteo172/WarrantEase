@@ -24,11 +24,15 @@ function clearCodeErrors() {
     codeInput.removeAttribute('aria-invalid');
 }
 
-document.querySelector('#use-code').addEventListener('click', () => {
-    deviceDialog.close();
+function openCodeDialog() {
     codeForm.reset();
     clearCodeErrors();
     codeDialog.showModal();
+}
+
+document.querySelector('#use-code').addEventListener('click', () => {
+    deviceDialog.close();
+    openCodeDialog();
 });
 
 document.querySelector('#cancel-code').addEventListener('click', () => codeDialog.close());

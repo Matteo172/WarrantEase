@@ -564,12 +564,6 @@ body{
     gap: 16px;
 }
 
-#devices-header h1{
-    margin: 0;
-    font-size: 28px;
-    font-weight: 500;
-}
-
 #device-count{
     margin: 4px 0 0;
     font-size: 14px;

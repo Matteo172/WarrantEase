@@ -137,7 +137,7 @@ document.querySelector('#confirm-delete').addEventListener('click', async () => 
 /* Start the page */
 
 // Home can open this page with ?search=words, ?status=active, ?device=id,
-// ?add=1 or ?add=1&category=Laptop
+// ?add=1 or ?add=1&category=Laptop. Notifications can open it with ?receipt=1
 async function startPage() {
     const address = new URLSearchParams(window.location.search);
     searchInput.value = address.get('search') || '';
@@ -152,6 +152,8 @@ async function startPage() {
 
     if (device) {
         openDetails(device);
+    } else if (address.has('receipt')) {
+        openCodeDialog();
     } else if (address.has('add')) {
         openDeviceForm();
         deviceForm.elements.category.value = address.get('category') || '';
