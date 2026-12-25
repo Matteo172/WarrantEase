@@ -6,6 +6,7 @@ const detailsReceipt = document.querySelector('#details-receipt');
 const repairSwitch = document.querySelector('#repair-switch');
 const favoriteSwitch = document.querySelector('#favorite-switch');
 const detailsError = document.querySelector('#details-error');
+const detailsSaved = document.querySelector('#details-saved');
 const deleteDialog = document.querySelector('#delete-dialog');
 const deleteError = document.querySelector('#delete-error');
 
@@ -22,6 +23,7 @@ function fillDetails() {
         ['Warranty length', months === 1 ? '1 month' : `${months} months`],
         ['Time left', describeDaysLeft(device)],
         ['Serial number', device.serialNumber],
+        ['Receipt number', device.receiptCode && formatReceiptCode(device.receiptCode)],
         ['Notes', device.notes]
     ]));
     repairSwitch.setAttribute('aria-checked', device.inRepair);
@@ -31,6 +33,7 @@ function fillDetails() {
 async function openDetails(device) {
     openedDevice = device;
     detailsError.textContent = '';
+    detailsSaved.textContent = '';
     saveMessage.textContent = '';
     detailsReceipt.replaceChildren();
     fillDetails();

@@ -67,6 +67,21 @@ async function showDevices() {
         : 'No devices match these filters.';
 }
 
+// Updates the list, and clears the filters or search if they would hide this device
+async function showSavedDevice(device) {
+    if (!matchesCategory(device)) {
+        categoryFilter.value = '';
+    }
+    if (!matchesStatus(device)) {
+        statusFilter.value = '';
+    }
+    if (!matchesSearch(device)) {
+        searchInput.value = '';
+    }
+
+    await showDevices();
+}
+
 function updateResults() {
     saveMessage.textContent = '';
     showDevices();
@@ -111,6 +126,7 @@ function openDeviceForm(device = null, receipt = null) {
     }
 
     showReceiptPreview(receipt);
+    document.querySelector('#code-offer').hidden = Boolean(device); // only for new devices
     document.querySelector('#dialog-title').textContent = device ? 'Edit device' : 'Add device';
     saveButton.textContent = device ? 'Save changes' : 'Save device';
     saveMessage.textContent = '';
@@ -168,18 +184,7 @@ deviceForm.addEventListener('submit', async (e) => {
             ? await updateDevice(editedDevice.id, details, newReceipt)
             : await addDevice(details, newReceipt);
 
-        // Clear the filters or search if they would hide this device
-        if (!matchesCategory(saved)) {
-            categoryFilter.value = '';
-        }
-        if (!matchesStatus(saved)) {
-            statusFilter.value = '';
-        }
-        if (!matchesSearch(saved)) {
-            searchInput.value = '';
-        }
-
-        await showDevices();
+        await showSavedDevice(saved);
         deviceDialog.close();
         saveMessage.textContent = `${answers.name} was ${editedDevice ? 'updated' : 'added'}.`;
     } catch (error) {

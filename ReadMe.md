@@ -15,6 +15,12 @@ It is built with plain HTML, CSS and JavaScript, with no frameworks and nothing 
 - Search, and filter by status or category
 - Mark a device as in repair, or as your favorite
 
+**Receipt codes**
+- Stores sign up with a store account and make receipts with a QR code and an 8-digit number
+- Gadget owners scan the QR code with a camera, upload a photo of the receipt, or type the number
+- The device and what its warranty covers are then saved automatically
+- The same receipt cannot be saved twice in one account
+
 **Warranties**
 - End dates and days left are worked out from the purchase date
 - Each device is shown as Active, In repair or Out of date
@@ -29,7 +35,7 @@ It is built with plain HTML, CSS and JavaScript, with no frameworks and nothing 
 - Lists warranties that end soon, and ones that ended in the last 30 days
 
 **Account**
-- Sign up and log in with an email and password
+- Sign up as a gadget owner or a store, and log in with an email and password
 - Add a profile picture, or use your initials
 - Change your name and password
 
@@ -56,12 +62,16 @@ You need a browser and a simple local server. With Visual Studio Code:
 
 | Data | Where it is saved |
 | --- | --- |
-| Accounts, devices and theme | The browser's localStorage |
+| Accounts, devices, store receipts and theme | The browser's localStorage |
 | Receipt photos | The browser's IndexedDB |
 
 Passwords are hashed before they are saved. Clearing the browser's site data deletes everything, and accounts do not carry over to other browsers or devices.
 
 The code that saves accounts, devices and receipts is in `javascript/storage.js`, so it can move to an online database later.
+
+A QR code holds the device's details, so it can be scanned in any browser. A receipt number only works in the browser where the store made the receipt, until there is an online database.
+
+Browsers only allow the camera on `localhost` and on `https` pages.
 
 ## Project structure
 
@@ -74,18 +84,24 @@ WarrantEase/
 ├── mainMenuDevice.html    Devices
 ├── notifications.html     Notifications
 ├── profile.html           Profile
+├── store.html             Receipts, for stores
 ├── css/                   Styles (theme.css is shared, phone.css is for phones and tablets)
-├── javascript/            Page logic, saving and warranty dates
+├── javascript/            Page logic, saving, warranty dates and receipt codes
+│   └── library/           QR code libraries
 └── photos/                Logo, icons and images
 ```
 
 ## Planned
 
-- Repair shop accounts with QR codes
 - Analytics and history pages
 - Log in with Google and Apple
-- Reading receipt details automatically
+- Reading details from ordinary receipts automatically
 - An online database with Firebase
+
+## Libraries
+
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) makes the QR codes (MIT license)
+- [jsQR](https://github.com/cozmo/jsQR) reads the QR codes (Apache 2.0 license)
 
 ## Author
 
